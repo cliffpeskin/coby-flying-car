@@ -1,0 +1,258 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no, viewport-fit=cover"
+    />
+    <meta name="theme-color" content="#07111f" />
+    <title>COBY AERO // Electric Flying Car V2</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=JetBrains+Mono:wght@500;700&family=Space+Grotesk:wght@500;600;700&display=swap"
+      rel="stylesheet"
+    />
+    <script type="module" crossorigin src="./assets/index-DxzuUA5P.js"></script>
+    <link rel="stylesheet" crossorigin href="./assets/index-CBYd34oc.css">
+  </head>
+  <body>
+    <!-- Full-bleed 3D WebGL Canvas -->
+    <canvas id="scene-canvas"></canvas>
+
+    <!-- 3D Projected Engineering Hotspots Layer -->
+    <div id="hotspots-layer" aria-label="Interactive engineering hotspots"></div>
+
+    <!-- Landing Impact Toast / Flight Banner -->
+    <div id="status-banner" class="status-banner hidden" role="status" aria-live="polite">
+      <div class="banner-kicker" id="banner-kicker">SAFE LANDING CONFIRMED</div>
+      <div class="banner-title" id="banner-title">AIR BALLS ABSORBED IMPACT - PROPS 100% SAFE</div>
+    </div>
+
+    <!-- Top Navigation & Telemetry Header -->
+    <header class="top-bar">
+      <div class="brand-pill">
+        <div class="brand-dot"></div>
+        <div class="brand-text">
+          <div class="brand-name">COBY AERO</div>
+          <div class="brand-sub">SKYBALL ELECTRIC // CHIEF ENGINEER: COBY (AGE 8)</div>
+        </div>
+      </div>
+
+      <nav class="mode-switcher" aria-label="Experience mode">
+        <button class="mode-btn active" data-mode="inspect" id="btn-mode-inspect">
+          <span class="mode-icon">◈</span> INSPECT
+        </button>
+        <button class="mode-btn" data-mode="fly" id="btn-mode-fly">
+          <span class="mode-icon">▲</span> FLY IT
+        </button>
+        <button class="mode-btn" data-mode="blueprints" id="btn-mode-blueprints">
+          <span class="mode-icon">✎</span> BLUEPRINTS
+        </button>
+      </nav>
+
+      <div class="top-utils">
+        <button class="icon-btn" id="btn-sky-toggle" title="Toggle Day / Sunset Sky" aria-label="Toggle Sky Time">
+          ☀
+        </button>
+        <button class="icon-btn" id="btn-sound" title="Toggle Engine Sound" aria-label="Toggle Sound">
+          🔇
+        </button>
+      </div>
+    </header>
+
+    <!-- Compact Telemetry Strip (Top Left under Brand) -->
+    <aside class="telemetry-strip" id="telemetry-strip">
+      <div class="tele-item">
+        <span class="tele-label">MODEL</span>
+        <span class="tele-val accent" id="tele-version">V2 AIR-BALL</span>
+      </div>
+      <div class="tele-item">
+        <span class="tele-label">ALT</span>
+        <span class="tele-val" id="tele-alt">0 FT</span>
+      </div>
+      <div class="tele-item">
+        <span class="tele-label">SPEED</span>
+        <span class="tele-val" id="tele-speed">0 MPH</span>
+      </div>
+      <div class="tele-item">
+        <span class="tele-label">BATTERY</span>
+        <span class="tele-val green" id="tele-battery">100%</span>
+      </div>
+      <div class="tele-item">
+        <span class="tele-label">PROP CLEAR</span>
+        <span class="tele-val green" id="tele-clearance">SAFE</span>
+      </div>
+    </aside>
+
+    <!-- Version Switcher Floating Pill (Inspect Mode) -->
+    <div class="version-bar" id="version-bar">
+      <button class="ver-btn" data-version="v1">V1 SKETCH</button>
+      <button class="ver-btn active" data-version="v2">V2 HERO</button>
+      <button class="ver-btn" data-version="v3">V3 PRO</button>
+    </div>
+
+    <!-- Engineering Hotspot Spec Card (Inspect Mode) -->
+    <section class="spec-card hidden" id="spec-card" aria-live="polite">
+      <button class="spec-close" id="spec-close" aria-label="Close spec card">✕</button>
+      <div class="spec-badge" id="spec-badge">COBY'S INVENTION</div>
+      <h2 class="spec-title" id="spec-title">Air-Filled Landing Balls</h2>
+      <p class="spec-desc" id="spec-desc"></p>
+      <div class="spec-fact">
+        <span class="fact-tag">REAL AEROSPACE LINK</span>
+        <span id="spec-fact-text"></span>
+      </div>
+    </section>
+
+    <!-- Customize Paint & Gadgets Drawer (Inspect Mode) -->
+    <section class="studio-drawer hidden" id="studio-drawer">
+      <div class="drawer-header">
+        <span>COBY'S CUSTOM GARAGE</span>
+        <button class="drawer-close" id="studio-close" aria-label="Close studio">✕</button>
+      </div>
+      <div class="studio-section">
+        <div class="studio-label">BODY PAINT</div>
+        <div class="swatch-row" id="swatch-row">
+          <button class="swatch active" data-paint="hyperblue" style="--c1:#1479ff;--c2:#f4f8ff" title="Hyper Blue">Blue</button>
+          <button class="swatch" data-paint="lavaorange" style="--c1:#ff5719;--c2:#19212c" title="Lava Orange">Lava</button>
+          <button class="swatch" data-paint="stealth" style="--c1:#232a36;--c2:#00e5ff" title="Stealth Carbon">Stealth</button>
+          <button class="swatch" data-paint="cybermint" style="--c1:#00c99a;--c2:#f0fffb" title="Cyber Mint">Mint</button>
+          <button class="swatch" data-paint="galaxy" style="--c1:#7c3aed;--c2:#ff4fd8" title="Galaxy Purple">Galaxy</button>
+        </div>
+      </div>
+      <div class="studio-section">
+        <div class="studio-label">GADGETS & SAFETY</div>
+        <div class="gadget-row">
+          <button class="gadget-toggle" id="toggle-cages">PROP CAGES: OFF</button>
+          <button class="gadget-toggle" id="toggle-hotspots">LABELS: ON</button>
+        </div>
+      </div>
+    </section>
+
+    <!-- Bottom Action Deck (Inspect Mode) -->
+    <footer class="action-deck" id="inspect-deck">
+      <button class="act-btn primary" id="btn-hover">
+        <span class="act-ico">⚡</span>
+        <span class="act-txt">TAKE OFF</span>
+      </button>
+      <button class="act-btn" id="btn-parachute">
+        <span class="act-ico">☂</span>
+        <span class="act-txt">PARACHUTE</span>
+      </button>
+      <button class="act-btn accent-orange" id="btn-drop">
+        <span class="act-ico">⬇</span>
+        <span class="act-txt">BOUNCE TEST</span>
+      </button>
+      <button class="act-btn" id="btn-xray">
+        <span class="act-ico">◎</span>
+        <span class="act-txt">X-RAY</span>
+      </button>
+      <button class="act-btn" id="btn-studio">
+        <span class="act-ico">✦</span>
+        <span class="act-txt">PAINT</span>
+      </button>
+    </footer>
+
+    <!-- Flight Simulator HUD & Touch Controls (Fly Mode) -->
+    <div class="flight-ui hidden" id="flight-ui">
+      <div class="flight-score-pill">
+        <div class="score-block">
+          <span class="score-label">RINGS</span>
+          <span class="score-val" id="flight-rings">0 / 10</span>
+        </div>
+        <div class="score-divider"></div>
+        <div class="score-block">
+          <span class="score-label">SCORE</span>
+          <span class="score-val accent" id="flight-score">0</span>
+        </div>
+      </div>
+
+      <div class="flight-hint" id="flight-hint">
+        STEER THROUGH GOLDEN RINGS · HIT PARACHUTE TO BOUNCE-LAND ON THE PAD
+      </div>
+
+      <!-- Virtual Touch Joystick (Left) -->
+      <div class="touch-zone-left" id="joystick-zone">
+        <div class="joystick-base" id="joystick-base">
+          <div class="joystick-knob" id="joystick-knob"></div>
+        </div>
+        <div class="control-caption">STEER</div>
+      </div>
+
+      <!-- Right Flight Action Buttons -->
+      <div class="touch-zone-right">
+        <div class="alt-buttons">
+          <button class="fly-pad-btn" id="btn-fly-up">▲ UP</button>
+          <button class="fly-pad-btn" id="btn-fly-down">▼ DOWN</button>
+        </div>
+        <div class="special-buttons">
+          <button class="fly-pad-btn boost" id="btn-fly-boost">⚡ TURBO</button>
+          <button class="fly-pad-btn chute" id="btn-fly-chute">☂ PARACHUTE</button>
+        </div>
+      </div>
+    </div>
+
+    <!-- Original Blueprints Engineering Archive Overlay -->
+    <section class="blueprints-overlay hidden" id="blueprints-overlay">
+      <div class="bp-container">
+        <div class="bp-header">
+          <div>
+            <div class="bp-kicker">OFFICIAL AEROSPACE ARCHIVE · DECEMBER 2026</div>
+            <h1 class="bp-title">Coby's Original Hand-Drawn Blueprints</h1>
+            <p class="bp-subtitle">
+              Every single 3D component in this simulator came straight from Coby's V1 and V2 pencil drawings.
+            </p>
+          </div>
+          <button class="bp-back-btn" id="btn-bp-close">← BACK TO 3D CAR</button>
+        </div>
+
+        <div class="bp-grid">
+          <article class="bp-card">
+            <div class="bp-card-head">
+              <span class="bp-tag">VERSION 1 · FIRST PROTOTYPE</span>
+              <button class="bp-load-btn" data-load-ver="v1">VIEW V1 IN 3D →</button>
+            </div>
+            <div class="bp-img-frame">
+              <img src="./assets/blueprint-v1.jpg" alt="Coby's original V1 electric flying car drawing" />
+            </div>
+            <ul class="bp-notes">
+              <li><strong>Dome Roof Parachute:</strong> Early curved canopy mounted above the cabin roof.</li>
+              <li><strong>4 Landing Balloons:</strong> First safety cushion layout under the floor to protect the motors.</li>
+              <li><strong>Wavy Airflow Lines:</strong> Clearly mapped downward propeller thrust and side airflow.</li>
+              <li><strong>Cabin Window & Screen:</strong> Side window view plus an inside cockpit screen.</li>
+            </ul>
+          </article>
+
+          <article class="bp-card featured">
+            <div class="bp-card-head">
+              <span class="bp-tag hero">VERSION 2 · UPGRADED HERO DESIGN</span>
+              <button class="bp-load-btn" data-load-ver="v2">VIEW V2 IN 3D →</button>
+            </div>
+            <div class="bp-img-frame">
+              <img src="./assets/blueprint-v2.jpg" alt="Coby's upgraded V2 electric flying car drawing" />
+            </div>
+            <ul class="bp-notes">
+              <li><strong>Wide Reinforced Parachute:</strong> Bigger double-layered aerodynamic canopy spanning past the cabin.</li>
+              <li><strong>Center Power Wire ("wiyer"):</strong> Dedicated power column running straight from the floor battery to the roof motor.</li>
+              <li><strong>Under-Floor Battery ("batery"):</strong> Heavy battery mounted low under the seats for rock-solid balance.</li>
+              <li><strong>3 Tough Air-Filled Balls:</strong> Upgraded from balloons to tough air-filled landing balls so the bottom propellers never touch the ground.</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="bp-certificate">
+          <div class="cert-badge">★</div>
+          <div class="cert-body">
+            <div class="cert-kicker">CHIEF AEROSPACE DESIGNER</div>
+            <div class="cert-name">COBY (AGE 8) · SKYBALL ELECTRIC V1 → V2 → V3</div>
+            <div class="cert-meta">
+              Real-world matches: Under-floor battery (Joby & Archer eVTOL) · Roof whole-craft parachute (Cirrus SR22) · Inflatable impact landing spheres (NASA Mars Pathfinder & Opportunity)
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </body>
+</html>
