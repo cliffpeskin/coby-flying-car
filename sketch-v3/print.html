@@ -1,0 +1,436 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coby's Hover Car - Print-Friendly Sketch Pack</title>
+  <style>
+    @page {
+      size: letter landscape;
+      margin: 0.35in;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      background: #f2f2ef;
+      color: #111;
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+    }
+
+    /* Screen-only toolbar */
+    .toolbar {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      background: #ffffff;
+      border-bottom: 1px solid #d8d8dc;
+      padding: 14px 20px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+    }
+    .toolbar-inner {
+      max-width: 1060px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+    }
+    .toolbar h1 {
+      margin: 0;
+      font-size: 18px;
+      line-height: 1.2;
+    }
+    .toolbar-sub {
+      font-size: 13px;
+      color: #555;
+      margin-top: 2px;
+    }
+    .actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+    .btn {
+      appearance: none;
+      border: 1px solid #111;
+      background: #111;
+      color: #fff;
+      font-size: 14px;
+      font-weight: 600;
+      padding: 9px 16px;
+      border-radius: 999px;
+      cursor: pointer;
+      text-decoration: none;
+    }
+    .btn.secondary {
+      background: #fff;
+      color: #111;
+      border-color: #c8c8ce;
+    }
+    .btn:hover { opacity: 0.88; }
+
+    .picker {
+      max-width: 1060px;
+      margin: 12px auto 0;
+      padding-top: 10px;
+      border-top: 1px solid #ececef;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px 14px;
+      align-items: center;
+      font-size: 13px;
+    }
+    .picker-label {
+      font-weight: 700;
+      color: #444;
+      margin-right: 4px;
+    }
+    .picker label {
+      display: inline-flex;
+      align-items: center;
+      gap: 5px;
+      cursor: pointer;
+      user-select: none;
+      background: #f5f5f7;
+      border: 1px solid #e0e0e5;
+      border-radius: 999px;
+      padding: 4px 10px;
+    }
+    .picker input { cursor: pointer; }
+
+    /* Print sheets */
+    .sheets {
+      max-width: 1060px;
+      margin: 22px auto 48px;
+      padding: 0 16px;
+      display: flex;
+      flex-direction: column;
+      gap: 24px;
+    }
+    .sheet {
+      background: #ffffff;
+      border: 1px solid #d8d8dc;
+      border-radius: 8px;
+      padding: 18px 22px 16px;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.04);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      aspect-ratio: 11 / 8.5;
+    }
+    .sheet.hidden { display: none; }
+
+    .sheet-head {
+      display: flex;
+      justify-content: space-between;
+      align-items: baseline;
+      gap: 12px;
+      border-bottom: 1.5px solid #222;
+      padding-bottom: 6px;
+      margin-bottom: 8px;
+    }
+    .sheet-title {
+      margin: 0;
+      font-size: 17px;
+      font-weight: 700;
+      letter-spacing: -0.01em;
+    }
+    .sheet-tag {
+      font-size: 11px;
+      font-weight: 700;
+      letter-spacing: 0.08em;
+      text-transform: uppercase;
+      color: #555;
+    }
+
+    .sheet-img-box {
+      flex: 1;
+      min-height: 0;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      overflow: hidden;
+    }
+    .sheet-img-box img {
+      max-width: 100%;
+      max-height: 100%;
+      width: auto;
+      height: auto;
+      object-fit: contain;
+      display: block;
+    }
+
+    .sheet-foot {
+      margin-top: 8px;
+      padding-top: 8px;
+      border-top: 1px solid #ccc;
+      display: flex;
+      flex-direction: column;
+      gap: 6px;
+      font-size: 12px;
+      color: #333;
+    }
+    .notes-line {
+      display: flex;
+      align-items: baseline;
+      gap: 8px;
+      font-size: 11.5px;
+      color: #555;
+    }
+    .notes-rule {
+      flex: 1;
+      border-bottom: 1px dotted #888;
+      height: 14px;
+    }
+
+    /* Materials print sheet */
+    .mat-grid {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 12px;
+      margin: 8px 0;
+    }
+    .mat-box {
+      border: 1px solid #bbb;
+      border-radius: 6px;
+      padding: 10px 12px;
+    }
+    .mat-box .part {
+      font-size: 10.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: #555;
+    }
+    .mat-box .name {
+      font-size: 14.5px;
+      font-weight: 700;
+      margin: 2px 0 4px;
+    }
+    .mat-box p {
+      margin: 0;
+      font-size: 12px;
+      line-height: 1.45;
+      color: #222;
+    }
+    .physics-note {
+      border: 1.5px solid #222;
+      border-radius: 6px;
+      padding: 10px 14px;
+      font-size: 12.5px;
+      line-height: 1.45;
+      margin-top: 6px;
+    }
+
+    @media print {
+      body { background: #ffffff; }
+      .toolbar { display: none !important; }
+      .sheets {
+        max-width: none;
+        margin: 0;
+        padding: 0;
+        gap: 0;
+      }
+      .sheet {
+        border: none;
+        border-radius: 0;
+        box-shadow: none;
+        padding: 0;
+        aspect-ratio: auto;
+        width: 100%;
+        height: 7.75in;
+        page-break-after: always;
+        break-after: page;
+      }
+      .sheet:last-of-type {
+        page-break-after: auto;
+        break-after: auto;
+      }
+      .sheet.hidden { display: none !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="toolbar">
+    <div class="toolbar-inner">
+      <div>
+        <h1>Coby's Hover Car - Print-Friendly Sketch Pack</h1>
+        <div class="toolbar-sub">Pure white background, landscape full-page sheets (zero wasted ink). Pick pages below and hit Print.</div>
+      </div>
+      <div class="actions">
+        <a class="btn secondary" href="./">&larr; Back to Gallery</a>
+        <button class="btn" type="button" onclick="window.print()">Print Selected Pages</button>
+      </div>
+    </div>
+    <div class="picker">
+      <span class="picker-label">Pages to print:</span>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-3a', this.checked)" /> Proposal 3A</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-3b', this.checked)" /> Proposal 3B</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-3c', this.checked)" /> Proposal 3C</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-3orig', this.checked)" /> Original Option 3</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-mat', this.checked)" /> Materials Guide</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-opt1', this.checked)" /> Round 1: Option 1 (Wedge)</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-opt2', this.checked)" /> Round 1: Option 2 (Coupe)</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-opt4', this.checked)" /> Round 1: Option 4 (Rally)</label>
+    </div>
+  </div>
+
+  <main class="sheets">
+    <section class="sheet" id="s-3a">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Proposal 3A - Option 3 Speeder with Lower-Side Flush Balloons</h2>
+        <span class="sheet-tag">Coby Aero // V3 Round 2</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/proposal-3a.jpg" alt="Proposal 3A sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>4 inflatable landing balloons tucked along outer lower sides - bottom-right underside view shows 4 center lift propellers totally separate from the balloons.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="s-3b">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Proposal 3B - Option 3 Speeder with Outboard Side-Strut Balloons</h2>
+        <span class="sheet-tag">Coby Aero // V3 Round 2</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/proposal-3b.jpg" alt="Proposal 3B sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>4 bold inflatable balloons mounted outboard on curved lower-side arms - widest landing stance with huge air gap from the 4 center belly lift propellers.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="s-3c">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Proposal 3C - Option 3 Speeder with Sculpted Side-Pocket Air Bolsters</h2>
+        <span class="sheet-tag">Coby Aero // V3 Round 2</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/proposal-3c.jpg" alt="Proposal 3C sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>4 streamlined inflatable side-pocket bolsters along the outer edges - bottom-right head-on view shows open center belly for downward hover lift.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="s-3orig">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Original Option 3 - Star Wars Hover-Speeder (Reference)</h2>
+        <span class="sheet-tag">Coby Aero // V3 Original Pick</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/sketch-option-speeder.jpg" alt="Original Option 3 sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>Original Option 3 speeder body - 2 front side-by-side nose propellers, 2 vertically stacked rear propellers, zero side propellers, hovering 1 to 3 feet off the ground.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="s-mat">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Coby's Hover Car - Ultra-Light Materials &amp; Specs</h2>
+        <span class="sheet-tag">Coby Aero // Engineering Spec Sheet</span>
+      </div>
+      <div>
+        <div class="mat-grid">
+          <div class="mat-box">
+            <div class="part">Outer Body Shell</div>
+            <div class="name">Carbon-Fiber Honeycomb Sandwich</div>
+            <p>Two thin woven carbon-fiber skins bonded around an airy honeycomb core - used in Formula 1 cars and electric flying taxis. Stronger than steel, about 5x lighter.</p>
+          </div>
+          <div class="mat-box">
+            <div class="part">Inner Frame &amp; Motor Mounts</div>
+            <div class="name">Hollow Titanium &amp; 7075 Aerospace Aluminum</div>
+            <p>Super strong lightweight metal tubes right where the spinning propellers bolt onto the frame, holding motors steady without adding weight.</p>
+          </div>
+          <div class="mat-box">
+            <div class="part">Windshield &amp; Windows</div>
+            <div class="name">Fighter-Jet Polycarbonate</div>
+            <p>Crystal clear, shatterproof, and about half the weight of normal car glass.</p>
+          </div>
+          <div class="mat-box">
+            <div class="part">Propeller Blades</div>
+            <div class="name">Molded Carbon Fiber</div>
+            <p>Feather-light and ultra-stiff so the blades spin up fast, stay balanced, and push maximum air without bending.</p>
+          </div>
+          <div class="mat-box">
+            <div class="part">4 Side Landing Balloons</div>
+            <div class="name">Kevlar-Reinforced TPU Air Pods</div>
+            <p>Light like a tough inflatable raft, reinforced with Kevlar fibers so they soak up landings on pavement or grass without popping.</p>
+          </div>
+          <div class="mat-box">
+            <div class="part">Floor Battery Pack</div>
+            <div class="name">Structural Lithium-Silicon Cells</div>
+            <p>Built flat into the floor (just like Coby drew) so the heaviest part stays low and centered - keeping the hover car balanced so it never tips.</p>
+          </div>
+        </div>
+        <div class="physics-note">
+          <strong>Why Coby's 1-to-3-Foot Hover Height Is Genius ("Ground Effect"):</strong> Staying just a couple feet above the ground traps a cushion of air under the car from the 4 center lift propellers. That trapped cushion gives free extra lift and saves huge amounts of battery power compared to flying high in the sky!
+        </div>
+      </div>
+      <div class="sheet-foot">
+        <div class="notes-line"><span>My Favorite Option (circle one): &nbsp; 3A &nbsp;&nbsp;/&nbsp;&nbsp; 3B &nbsp;&nbsp;/&nbsp;&nbsp; 3C &nbsp;&nbsp;&nbsp;&nbsp;&nbsp; Next changes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet hidden" id="s-opt1">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Round 1 - Option 1: Coby's V3 Aero-Wedge</h2>
+        <span class="sheet-tag">Coby Aero // Round 1</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/sketch-option-wedge.jpg" alt="Option 1 Wedge sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>Sharp wedge supercar silhouette evolved from Coby's sloped-windshield sketch.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet hidden" id="s-opt2">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Round 1 - Option 2: The Hover-Coupe</h2>
+        <span class="sheet-tag">Coby Aero // Round 1</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/sketch-main-v3.jpg" alt="Option 2 Coupe sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>Sleek modern panoramic electric coupe with flush roof parachute pod.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet hidden" id="s-opt4">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Round 1 - Option 4: Hover-Rally All-Terrain</h2>
+        <span class="sheet-tag">Coby Aero // Round 1</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/sketch-option-rally.jpg" alt="Option 4 Rally sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>Athletic off-road hover car with bold roof parachute pack and protective propeller grilles.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    function toggleSheet(id, show) {
+      const el = document.getElementById(id);
+      if (el) el.classList.toggle('hidden', !show);
+    }
+  </script>
+</body>
+</html>
