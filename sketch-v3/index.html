@@ -1,0 +1,531 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coby's Hover Car - V3 Sketch Studio</title>
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --paper: #ffffff;
+      --ink: #16171a;
+      --muted: #555962;
+      --subtle: #787d87;
+      --border: #dfdfe3;
+      --chip: #ececef;
+      --dark: #16171a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--muted);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 680px;
+    }
+    .back-link {
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .back-link:hover { border-color: var(--ink); }
+
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.015em;
+      margin: 36px 0 12px;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14px;
+    }
+
+    /* Blueprint brief strip */
+    .brief-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      padding: 20px;
+      display: grid;
+      grid-template-columns: minmax(210px, 270px) 1fr;
+      gap: 22px;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .brief-card { grid-template-columns: 1fr; }
+    }
+    .brief-thumb {
+      width: 100%;
+      border-radius: 10px;
+      border: 1px solid var(--border);
+      cursor: zoom-in;
+      display: block;
+      background: #eee;
+    }
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 10px;
+      margin-top: 12px;
+    }
+    .spec-item {
+      background: var(--bg);
+      border: 1px solid var(--border);
+      border-radius: 10px;
+      padding: 10px 12px;
+      font-size: 13.5px;
+    }
+    .spec-item strong {
+      display: block;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+      margin-bottom: 2px;
+    }
+
+    /* Sketch cards */
+    .sketches {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 26px;
+    }
+    .sketch-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 10px rgba(0, 0, 0, 0.03);
+    }
+    .sketch-head {
+      padding: 16px 20px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .sketch-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--chip);
+      color: var(--ink);
+    }
+    .badge.primary {
+      background: var(--dark);
+      color: #fff;
+    }
+    .sketch-img-wrap {
+      background: #ffffff;
+      cursor: zoom-in;
+      position: relative;
+    }
+    .sketch-img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(22, 23, 26, 0.78);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .sketch-body {
+      padding: 16px 20px 20px;
+      display: grid;
+      grid-template-columns: 1.3fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .sketch-body { grid-template-columns: 1fr; }
+    }
+    .sketch-body p {
+      margin: 0;
+      font-size: 14.5px;
+      color: var(--ink);
+    }
+    .pros {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.5px;
+      color: var(--muted);
+    }
+    .pros li { margin-bottom: 4px; }
+
+    /* Materials */
+    .materials-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+      gap: 14px;
+    }
+    .mat-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 16px 18px;
+    }
+    .mat-part {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+    }
+    .mat-name {
+      font-size: 16.5px;
+      font-weight: 700;
+      margin: 3px 0 6px;
+    }
+    .mat-desc {
+      margin: 0;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+
+    .callout {
+      margin-top: 20px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--ink);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 14.5px;
+    }
+    .callout strong { color: var(--ink); }
+
+    .next-box {
+      margin-top: 30px;
+      background: var(--dark);
+      color: #f5f5f5;
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .next-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .next-box p, .next-box li {
+      color: #d4d6dc;
+      font-size: 14.5px;
+    }
+    .next-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    /* Lightbox */
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 13, 16, 0.92);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      background: #fff;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      background: #fff;
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Coby Aero // Concept Design Review</div>
+        <h1>Coby's Hover Car - V3 Grayscale Sketches</h1>
+        <p class="subtitle">
+          Four black-and-white concept directions based on Coby's V3 drawing and specs - hovering 1 to 3 feet off the ground, shaped like a real car (no box), with Coby's exact front, rear, and underbody propulsion layout.
+        </p>
+      </div>
+      <a class="back-link" href="../">&larr; Back to V2 3D Simulator</a>
+    </header>
+
+    <section class="brief-card">
+      <img class="brief-thumb" src="./images/coby-v3-drawing.jpg" alt="Coby's V3 pencil drawing" onclick="openLightbox(this.src)" />
+      <div>
+        <div class="kicker">Built Directly From Coby's V3 Specs</div>
+        <div class="spec-grid">
+          <div class="spec-item">
+            <strong>Hover Height</strong>
+            1 to 3 feet off the ground (low hover, Star Wars speeder feel)
+          </div>
+          <div class="spec-item">
+            <strong>Body Shape</strong>
+            Sleek car silhouette - no boxy cube
+          </div>
+          <div class="spec-item">
+            <strong>Rear Propellers</strong>
+            2 stacked one on top of the other at the back
+          </div>
+          <div class="spec-item">
+            <strong>Front Propellers</strong>
+            2 side-by-side in the nose - zero on the sides
+          </div>
+          <div class="spec-item">
+            <strong>Underneath</strong>
+            4 downward hover propellers + 4 soft landing balloons
+          </div>
+          <div class="spec-item">
+            <strong>Safety &amp; Power</strong>
+            Roof parachute pack + flat under-floor battery pack
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <h2>4 Shape Options to Pick From (or Mix &amp; Match)</h2>
+    <p class="section-note">Tap any sketch to zoom full-screen. Each sheet shows a front 3/4 view, a rear 3/4 view (showing the 2 stacked rear propellers), and a side profile.</p>
+
+    <div class="sketches">
+      <article class="sketch-card">
+        <div class="sketch-head">
+          <h3 class="sketch-title">Option 1 - Coby's V3 Aero-Wedge</h3>
+          <span class="badge primary">Closest to Coby's V3 Drawing</span>
+        </div>
+        <div class="sketch-img-wrap" onclick="openLightbox('./images/sketch-option-wedge.jpg')">
+          <img src="./images/sketch-option-wedge.jpg" alt="Option 1 - Coby's V3 Aero-Wedge grayscale concept sketch" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="sketch-body">
+          <p>
+            Takes the exact sloped-windshield wedge silhouette from Coby's new sketch and sculpts it into a razor-sharp futuristic wedge supercar. Clean flat-cut rear tail gives plenty of room for the two stacked rear propellers, while the low angled nose slices cleanly through the air.
+          </p>
+          <ul class="pros">
+            <li>Stays closest to Coby's hand-drawn wedge profile without looking boxy</li>
+            <li>Wide, clean cabin visibility through the sloped panoramic windshield</li>
+            <li>Easy to fit the flush roof parachute pod on the flat rear roof</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sketch-card">
+        <div class="sketch-head">
+          <h3 class="sketch-title">Option 2 - The Hover-Coupe</h3>
+          <span class="badge">Balanced Modern Car</span>
+        </div>
+        <div class="sketch-img-wrap" onclick="openLightbox('./images/sketch-main-v3.jpg')">
+          <img src="./images/sketch-main-v3.jpg" alt="Option 2 - Hover-Coupe grayscale concept sketch" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="sketch-body">
+          <p>
+            A sleek, futuristic two-seat electric coupe hovering two feet off the road. Smooth curved fenders cover the wheel-less underbody, two shrouded fans sit side-by-side in the front bumper, and two stacked propellers sit vertically in the sculpted tail.
+          </p>
+          <ul class="pros">
+            <li>Looks unmistakably like a real next-generation sports car</li>
+            <li>Panoramic glass roof lets you see the seats and cockpit clearly</li>
+            <li>Streamlined roof parachute pod tucked neatly behind the cabin</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sketch-card">
+        <div class="sketch-head">
+          <h3 class="sketch-title">Option 3 - Star Wars Hover-Speeder</h3>
+          <span class="badge">Lowest &amp; Fastest</span>
+        </div>
+        <div class="sketch-img-wrap" onclick="openLightbox('./images/sketch-option-speeder.jpg')">
+          <img src="./images/sketch-option-speeder.jpg" alt="Option 3 - Star Wars Hover-Speeder grayscale concept sketch" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="sketch-body">
+          <p>
+            The sleekest, lowest-slung shape in the lineup - blending a Star Wars speeder with an exotic supercar. Its tapered nose and teardrop cabin cut wind resistance to the minimum so the propellers use less battery power at high speed.
+          </p>
+          <ul class="pros">
+            <li>Best aerodynamics (least air drag) for speed and battery range</li>
+            <li>Super clean twin side-by-side nose intakes and stacked rear thrusters</li>
+            <li>Feels the most like a sci-fi speeder gliding just above the ground</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="sketch-card">
+        <div class="sketch-head">
+          <h3 class="sketch-title">Option 4 - Hover-Rally All-Terrain</h3>
+          <span class="badge">Rugged &amp; Adventurous</span>
+        </div>
+        <div class="sketch-img-wrap" onclick="openLightbox('./images/sketch-option-rally.jpg')">
+          <img src="./images/sketch-option-rally.jpg" alt="Option 4 - Hover-Rally All-Terrain grayscale concept sketch" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="sketch-body">
+          <p>
+            Built for hovering 2 to 3 feet over roads, grass, gravel, or trails. Features athletic rally-car fenders, tough protective rings around the front and rear propellers, a visible roof parachute pack, and chunky heavy-duty landing cushions underneath.
+          </p>
+          <ul class="pros">
+            <li>Most visible landing balloons/cushions and roof parachute pack</li>
+            <li>Higher hover stance feels ready for rough ground and bumps</li>
+            <li>Protective shrouded grilles guard the propellers from pebbles and sticks</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h2>Best Ultra-Light Materials (For Coby's Question)</h2>
+    <p class="section-note">
+      Coby is 100% right - keeping the hover car super light is the #1 secret to making it hover cleanly and fly longer on battery power. Here is the exact real-world aerospace material recipe engineers would use:
+    </p>
+
+    <div class="materials-grid">
+      <div class="mat-card">
+        <div class="mat-part">Outer Body Shell</div>
+        <div class="mat-name">Carbon-Fiber Honeycomb Sandwich</div>
+        <p class="mat-desc">
+          Two razor-thin skins of woven carbon fiber bonded around an airy honeycomb core. It is the exact material used in Formula 1 race cars and real electric flying taxis - stronger than steel, yet about 5x lighter.
+        </p>
+      </div>
+      <div class="mat-card">
+        <div class="mat-part">Inner Frame &amp; Motor Mounts</div>
+        <div class="mat-name">Hollow Titanium &amp; 7075 Aerospace Aluminum</div>
+        <p class="mat-desc">
+          Super strong lightweight metal tubes only where the spinning propellers bolt onto the frame, so the motors stay rock-solid without weighing the car down.
+        </p>
+      </div>
+      <div class="mat-card">
+        <div class="mat-part">Windshield &amp; Windows</div>
+        <div class="mat-name">Fighter-Jet Polycarbonate</div>
+        <p class="mat-desc">
+          Real car glass is way too heavy for a hover vehicle. Aircraft polycarbonate is crystal clear, shatterproof, and about half the weight of glass.
+        </p>
+      </div>
+      <div class="mat-card">
+        <div class="mat-part">Propeller Blades</div>
+        <div class="mat-name">Molded Carbon Fiber</div>
+        <p class="mat-desc">
+          Feather-light and ultra-stiff so the blades spin up fast, stay balanced, and push maximum air without bending.
+        </p>
+      </div>
+      <div class="mat-card">
+        <div class="mat-part">4 Landing Balloons / Cushions</div>
+        <div class="mat-name">Kevlar-Reinforced TPU Air Pods</div>
+        <p class="mat-desc">
+          Light like a tough inflatable raft or bouncy ball, reinforced with Kevlar fibers so they soak up landings on asphalt or grass without popping.
+        </p>
+      </div>
+      <div class="mat-card">
+        <div class="mat-part">Floor Battery Pack</div>
+        <div class="mat-name">Structural Lithium-Silicon Cells</div>
+        <p class="mat-desc">
+          Built flat into the floor (just like Coby drew!) so the heaviest part sits low and centered - keeping the hover car steady so it never tips.
+        </p>
+      </div>
+    </div>
+
+    <div class="callout">
+      <strong>Cool real-world physics bonus for Coby's 1-to-3-foot hover height:</strong> Flying just a couple feet above the ground is actually WAY smarter than flying 100 feet up! When a hover vehicle stays close to the ground, the air pushed downward by the 4 bottom propellers gets trapped into a cushion called <strong>ground effect</strong>. That trapped air gives you free extra lift and saves huge amounts of battery power!
+    </div>
+
+    <div class="next-box">
+      <h3>Ready to Refine the Sketch Before We Build the 3D Interactive Version?</h3>
+      <p>Tell me what Coby wants to lock in or tweak for Sketch Round 2:</p>
+      <ul>
+        <li>Which shape is his favorite (1, 2, 3, or 4) - or which parts to mix together?</li>
+        <li>Does he want the 4 round landing balloons tucked subtly underneath (like Options 1-3) or big and visible (like Option 4)?</li>
+        <li>For hovering 1-3 feet off the ground, does he want to keep the roof parachute packed flat on top, or also add the 2 small roof fans from his top sketch?</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">Close &times;</button>
+    <img id="lightbox-img" src="" alt="Zoomed concept sketch" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
