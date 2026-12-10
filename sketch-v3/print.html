@@ -268,19 +268,64 @@
     </div>
     <div class="picker">
       <span class="picker-label">Pages to print:</span>
-      <label><input type="checkbox" checked onchange="toggleSheet('s-3a', this.checked)" /> Proposal 3A</label>
-      <label><input type="checkbox" checked onchange="toggleSheet('s-3b', this.checked)" /> Proposal 3B</label>
-      <label><input type="checkbox" checked onchange="toggleSheet('s-3c', this.checked)" /> Proposal 3C</label>
-      <label><input type="checkbox" checked onchange="toggleSheet('s-3orig', this.checked)" /> Original Option 3</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-cutaway', this.checked)" /> Inside Wiring Cutaway</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-3b-tall', this.checked)" /> Upgraded 3B (Taller + Big Fans)</label>
+      <label><input type="checkbox" checked onchange="toggleSheet('s-3c-tall', this.checked)" /> Upgraded 3C (Taller + Big Fans)</label>
       <label><input type="checkbox" checked onchange="toggleSheet('s-mat', this.checked)" /> Materials Guide</label>
-      <label><input type="checkbox" onchange="toggleSheet('s-opt1', this.checked)" /> Round 1: Option 1 (Wedge)</label>
-      <label><input type="checkbox" onchange="toggleSheet('s-opt2', this.checked)" /> Round 1: Option 2 (Coupe)</label>
-      <label><input type="checkbox" onchange="toggleSheet('s-opt4', this.checked)" /> Round 1: Option 4 (Rally)</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-3a', this.checked)" /> Round 2: 3A</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-3b', this.checked)" /> Round 2: 3B</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-3c', this.checked)" /> Round 2: 3C</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-3orig', this.checked)" /> Original Option 3</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-opt1', this.checked)" /> Round 1: Wedge</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-opt2', this.checked)" /> Round 1: Coupe</label>
+      <label><input type="checkbox" onchange="toggleSheet('s-opt4', this.checked)" /> Round 1: Rally</label>
     </div>
   </div>
 
   <main class="sheets">
-    <section class="sheet" id="s-3a">
+    <section class="sheet" id="s-cutaway">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Inside X-Ray Diagram - Central Wiring Column, Long Battery &amp; Heavy-Duty Fans</h2>
+        <span class="sheet-tag">Coby Aero // V3 Round 3 Cutaway</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/cutaway-wiring-v3.jpg" alt="Inside wiring cutaway diagram" />
+      </div>
+      <div class="sheet-foot">
+        <div>Trace the wires: Long floor battery &rarr; central vertical wiring column up to roof &amp; cockpit + heavy cables forward to 2 big front motors, back to 2 stacked rear motors, and out to 4 big lift fans (inside the 4 side balloons).</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="s-3b-tall">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Upgraded 3B - Taller Outboard Side-Strut Speeder (Bigger Fans + Deeper Deck)</h2>
+        <span class="sheet-tag">Coby Aero // V3 Round 3 Finalist 1</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/proposal-3b-tall.jpg" alt="Upgraded taller 3B sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>Taller roomier cabin on top, thicker lower deck for the long battery &amp; strong lift motors, much bigger front/rear thrust fans, and 4 outboard side-strut balloons.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet" id="s-3c-tall">
+      <div class="sheet-head">
+        <h2 class="sheet-title">Upgraded 3C - Taller Side-Pocket Air Bolster Speeder (Bigger Fans + Deeper Deck)</h2>
+        <span class="sheet-tag">Coby Aero // V3 Round 3 Finalist 2</span>
+      </div>
+      <div class="sheet-img-box">
+        <img src="./images/proposal-3c-tall.jpg" alt="Upgraded taller 3C sketch" />
+      </div>
+      <div class="sheet-foot">
+        <div>Taller roomier cabin on top, thicker lower deck for the long battery &amp; strong lift motors, massive front/rear thrust fans, and 4 sculpted side-pocket air bolsters.</div>
+        <div class="notes-line"><span>Coby's Notes:</span><span class="notes-rule"></span></div>
+      </div>
+    </section>
+
+    <section class="sheet hidden" id="s-3a">
       <div class="sheet-head">
         <h2 class="sheet-title">Proposal 3A - Option 3 Speeder with Lower-Side Flush Balloons</h2>
         <span class="sheet-tag">Coby Aero // V3 Round 2</span>
@@ -294,7 +339,7 @@
       </div>
     </section>
 
-    <section class="sheet" id="s-3b">
+    <section class="sheet hidden" id="s-3b">
       <div class="sheet-head">
         <h2 class="sheet-title">Proposal 3B - Option 3 Speeder with Outboard Side-Strut Balloons</h2>
         <span class="sheet-tag">Coby Aero // V3 Round 2</span>
@@ -308,7 +353,7 @@
       </div>
     </section>
 
-    <section class="sheet" id="s-3c">
+    <section class="sheet hidden" id="s-3c">
       <div class="sheet-head">
         <h2 class="sheet-title">Proposal 3C - Option 3 Speeder with Sculpted Side-Pocket Air Bolsters</h2>
         <span class="sheet-tag">Coby Aero // V3 Round 2</span>
@@ -322,7 +367,7 @@
       </div>
     </section>
 
-    <section class="sheet" id="s-3orig">
+    <section class="sheet hidden" id="s-3orig">
       <div class="sheet-head">
         <h2 class="sheet-title">Original Option 3 - Star Wars Hover-Speeder (Reference)</h2>
         <span class="sheet-tag">Coby Aero // V3 Original Pick</span>
