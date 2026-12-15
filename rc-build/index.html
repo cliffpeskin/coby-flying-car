@@ -1,0 +1,452 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Coby's RC Hovercar - Real-Life 3C Prototype Preview</title>
+  <style>
+    :root {
+      --bg: #f6f6f3;
+      --paper: #ffffff;
+      --ink: #16171a;
+      --muted: #555962;
+      --subtle: #787d87;
+      --border: #dfdfe3;
+      --accent: #d62828;
+      --dark: #16171a;
+    }
+    * { box-sizing: border-box; }
+    body {
+      margin: 0;
+      background: var(--bg);
+      color: var(--ink);
+      font-family: -apple-system, BlinkMacSystemFont, "SF Pro Text", "Segoe UI", Roboto, Helvetica, Arial, sans-serif;
+      line-height: 1.55;
+      -webkit-font-smoothing: antialiased;
+    }
+    .wrap {
+      max-width: 1120px;
+      margin: 0 auto;
+      padding: 28px 20px 64px;
+    }
+    header {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: flex-end;
+      justify-content: space-between;
+      gap: 16px;
+      padding-bottom: 20px;
+      border-bottom: 2px solid var(--ink);
+      margin-bottom: 28px;
+    }
+    .kicker {
+      font-size: 12px;
+      font-weight: 700;
+      letter-spacing: 0.12em;
+      text-transform: uppercase;
+      color: var(--accent);
+      margin-bottom: 6px;
+    }
+    h1 {
+      margin: 0;
+      font-size: clamp(26px, 4vw, 38px);
+      line-height: 1.1;
+      letter-spacing: -0.02em;
+    }
+    .subtitle {
+      margin: 8px 0 0;
+      color: var(--muted);
+      font-size: 15px;
+      max-width: 720px;
+    }
+    .nav-links {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .nav-link {
+      display: inline-flex;
+      align-items: center;
+      text-decoration: none;
+      color: var(--ink);
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 600;
+    }
+    .nav-link:hover { border-color: var(--ink); }
+
+    h2 {
+      font-size: 22px;
+      letter-spacing: -0.015em;
+      margin: 36px 0 10px;
+    }
+    .section-note {
+      margin: 0 0 18px;
+      color: var(--muted);
+      font-size: 14.5px;
+    }
+
+    .renders {
+      display: grid;
+      grid-template-columns: 1fr;
+      gap: 24px;
+    }
+    .render-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+    }
+    .render-head {
+      padding: 16px 20px 12px;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: baseline;
+      justify-content: space-between;
+      gap: 8px;
+      border-bottom: 1px solid var(--border);
+    }
+    .render-title {
+      margin: 0;
+      font-size: 19px;
+      font-weight: 700;
+    }
+    .badge {
+      font-size: 11.5px;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      padding: 4px 10px;
+      border-radius: 999px;
+      background: var(--dark);
+      color: #fff;
+    }
+    .badge.red {
+      background: var(--accent);
+    }
+    .img-wrap {
+      position: relative;
+      cursor: zoom-in;
+      background: #111;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 12px;
+      bottom: 12px;
+      background: rgba(22, 23, 26, 0.8);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 600;
+      padding: 5px 10px;
+      border-radius: 999px;
+      pointer-events: none;
+    }
+    .render-body {
+      padding: 16px 20px 20px;
+      display: grid;
+      grid-template-columns: 1.25fr 1fr;
+      gap: 18px;
+    }
+    @media (max-width: 720px) {
+      .render-body { grid-template-columns: 1fr; }
+    }
+    .render-body p {
+      margin: 0;
+      font-size: 14.5px;
+    }
+    .bullets {
+      margin: 0;
+      padding-left: 18px;
+      font-size: 13.8px;
+      color: var(--muted);
+    }
+    .bullets li { margin-bottom: 5px; }
+
+    .spec-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
+      gap: 12px;
+    }
+    .spec-item {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 14px 16px;
+      font-size: 14px;
+    }
+    .spec-item strong {
+      display: block;
+      font-size: 11.5px;
+      text-transform: uppercase;
+      letter-spacing: 0.08em;
+      color: var(--subtle);
+      margin-bottom: 4px;
+    }
+
+    table {
+      width: 100%;
+      border-collapse: collapse;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
+      font-size: 14px;
+    }
+    th, td {
+      text-align: left;
+      padding: 12px 14px;
+      border-bottom: 1px solid var(--border);
+      vertical-align: top;
+    }
+    th {
+      background: #efeff2;
+      font-size: 12px;
+      text-transform: uppercase;
+      letter-spacing: 0.06em;
+      color: var(--muted);
+    }
+    tr:last-child td { border-bottom: none; }
+    .price {
+      white-space: nowrap;
+      font-weight: 700;
+    }
+
+    .callout {
+      margin-top: 18px;
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-left: 4px solid var(--accent);
+      border-radius: 12px;
+      padding: 16px 20px;
+      font-size: 14.5px;
+    }
+
+    .next-box {
+      margin-top: 28px;
+      background: var(--dark);
+      color: #f5f5f5;
+      border-radius: 16px;
+      padding: 22px 24px;
+    }
+    .next-box h3 {
+      margin: 0 0 8px;
+      font-size: 18px;
+    }
+    .next-box p, .next-box li {
+      color: #d4d6dc;
+      font-size: 14.5px;
+    }
+    .next-box ul {
+      margin: 8px 0 0;
+      padding-left: 20px;
+    }
+
+    .lightbox {
+      position: fixed;
+      inset: 0;
+      background: rgba(12, 13, 16, 0.94);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      padding: 20px;
+      z-index: 999;
+      cursor: zoom-out;
+    }
+    .lightbox.open { display: flex; }
+    .lightbox img {
+      max-width: 96vw;
+      max-height: 92vh;
+      border-radius: 8px;
+      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
+    }
+    .lightbox-close {
+      position: fixed;
+      top: 16px;
+      right: 18px;
+      background: #fff;
+      color: #111;
+      border: none;
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+      font-weight: 700;
+      cursor: pointer;
+    }
+  </style>
+</head>
+<body>
+  <div class="wrap">
+    <header>
+      <div>
+        <div class="kicker">Coby's Real-Life RC Build // Prototype 1</div>
+        <h1>Coby's V3-3C Red RC Hovercar</h1>
+        <p class="subtitle">
+          Photorealistic preview of the exact ~13-inch working RC hovercar Coby can 3D-print on his Bambu Lab A1 mini and assemble from off-the-shelf RC parts - built from scratch so he can make more later.
+        </p>
+      </div>
+      <div class="nav-links">
+        <a class="nav-link" href="../sketch-v3/">V3 Sketches</a>
+        <a class="nav-link" href="../">V2 3D Simulator</a>
+      </div>
+    </header>
+
+    <div class="renders">
+      <article class="render-card">
+        <div class="render-head">
+          <h2 class="render-title" style="margin:0;">Front 3/4 View - Driveway Hover Preview</h2>
+          <span class="badge red">Real 3D-Printed RC Prototype</span>
+        </div>
+        <div class="img-wrap" onclick="openLightbox('./images/rc-3c-front.jpg')">
+          <img src="./images/rc-3c-front.jpg" alt="Photorealistic front three-quarter photo of Coby's 13-inch red 3D-printed RC hovercar hovering on a concrete driveway" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="render-body">
+          <p>
+            Sized at <strong>~13 inches long x 6.7 inches wide</strong> so every single body part prints cleanly on Coby's <strong>Bambu Lab A1 mini</strong> (front half + rear half + snap-off magnetic roof battery lid). The front twin fan ducts pull real air inside to feed the hidden belly lift fan, keeping the red hood completely smooth.
+          </p>
+          <ul class="bullets">
+            <li><strong>Red PLA shell</strong> with clean snap-in opaque glossy-black PLA window panels (zero fragile glass)</li>
+            <li><strong>Working bright white LED headlights</strong> plugged straight into the RC receiver</li>
+            <li><strong>4 matte-black TPU 95A side-pocket bolsters</strong> (rubbery, crash-proof, dent-proof)</li>
+            <li><strong>Black ripstop-nylon hover skirt</strong> underneath inflating ~1.5 inches to glide over floors and driveways</li>
+          </ul>
+        </div>
+      </article>
+
+      <article class="render-card">
+        <div class="render-head">
+          <h2 class="render-title" style="margin:0;">Rear 3/4 View - Stacked Thrust Fans &amp; Rudders</h2>
+          <span class="badge">Working Rear Propulsion</span>
+        </div>
+        <div class="img-wrap" onclick="openLightbox('./images/rc-3c-rear.jpg')">
+          <img src="./images/rc-3c-rear.jpg" alt="Photorealistic rear three-quarter photo of Coby's 13-inch red 3D-printed RC hovercar showing vertically stacked twin rear ducted fans, steering rudder vanes, and glowing red LED taillights" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+        <div class="render-body">
+          <p>
+            Out back, Coby's signature <strong>two vertically stacked ducted fans</strong> push the hovercar forward while two slim matte-black <strong>vertical steering rudder vanes</strong> (driven by a tiny 9g RC servo) turn it left and right with a standard RC car remote.
+          </p>
+          <ul class="bullets">
+            <li><strong>2 stacked 30mm brushless ducted fans</strong> mounted cleanly in the center tail</li>
+            <li><strong>Working red LED taillight strips</strong> flanking both sides of the rear fans</li>
+            <li><strong>Raised red roof parachute dome</strong> lifts off on magnets for fast battery swaps</li>
+            <li><strong>Blank front nose badge spot</strong> ready for Coby's future company logo</li>
+          </ul>
+        </div>
+      </article>
+    </div>
+
+    <h2>Exact Build Specs (Bambu Lab A1 mini Ready)</h2>
+    <div class="spec-grid">
+      <div class="spec-item">
+        <strong>Overall Size</strong>
+        ~330 mm long x 170 mm wide x 105 mm tall (~13 x 6.7 x 4.1 in)
+      </div>
+      <div class="spec-item">
+        <strong>How It Prints on A1 mini</strong>
+        Split into modular pieces under 175 mm (front hull, rear hull, magnetic roof hatch, window inserts, 4 TPU bolsters, fan shrouds)
+      </div>
+      <div class="spec-item">
+        <strong>Hover Height</strong>
+        ~1 to 2 inches on an inflated flexible black hover skirt (glides smoothly on floors, garage, and driveway)
+      </div>
+      <div class="spec-item">
+        <strong>How Coby Drives It</strong>
+        Pistol-grip RC car remote: trigger = forward speed, wheel = left/right steering rudders, dial = hover lift fan power
+      </div>
+    </div>
+
+    <h2>Matching Off-The-Shelf Parts Plan (100% Real, Repeatable Parts)</h2>
+    <p class="section-note">
+      Every part visible in the renders above maps directly to a standard, off-the-shelf RC component you can buy in Canada (so Coby can build Prototype 1 and easily make more later).
+    </p>
+
+    <table>
+      <thead>
+        <tr>
+          <th>Part</th>
+          <th>Exact Job on the Hovercar</th>
+          <th>Est. Cost (CAD)</th>
+        </tr>
+      </thead>
+      <tbody>
+        <tr>
+          <td><strong>1x 50mm Brushless EDF + 40A ESC</strong> (3S)</td>
+          <td>Hidden internal hover lift fan - pulls air through the 2 front nose intakes and inflates the black hover skirt underneath</td>
+          <td class="price">$55 - $75</td>
+        </tr>
+        <tr>
+          <td><strong>2x 30mm Brushless EDFs + 15-20A ESCs</strong> (3S)</td>
+          <td>Coby's 2 vertically stacked rear thrust fans (pushes the car forward; can start with 1 powered + 1 dummy duct to save ~$30)</td>
+          <td class="price">$45 - $70</td>
+        </tr>
+        <tr>
+          <td><strong>1x 9g Micro Servo (MG90S / SG90)</strong></td>
+          <td>Turns the twin matte-black vertical steering rudder vanes right behind the stacked rear fans</td>
+          <td class="price">$6 - $10</td>
+        </tr>
+        <tr>
+          <td><strong>DumboRC X6 Remote + X6DC Receiver</strong></td>
+          <td>6-channel pistol-grip RC car controller + receiver with built-in LED light plugs (controls speed, steering, lift dial, and lights)</td>
+          <td class="price">$45 - $55</td>
+        </tr>
+        <tr>
+          <td><strong>5V RC LED Light Kit (White + Red)</strong></td>
+          <td>Working front white LED headlight slits and rear red LED taillights - plugs straight into the X6DC receiver</td>
+          <td class="price">$10 - $15</td>
+        </tr>
+        <tr>
+          <td><strong>3S 11.1V 1500mAh LiPo Battery + Balance Charger + XT60 Splitter</strong></td>
+          <td>Rechargeable power deck tucked right inside the belly under the snap-off magnetic red roof dome</td>
+          <td class="price">$50 - $65</td>
+        </tr>
+        <tr>
+          <td><strong>Filament + Hover Skirt Material</strong></td>
+          <td>Red PLA + Black PLA (windows/grilles/rudders) + Black TPU 95A (4 crash-proof side bolsters) + black ripstop nylon / heavy poly sheet for the skirt + small magnets &amp; screws</td>
+          <td class="price">$15 - $45*</td>
+        </tr>
+      </tbody>
+    </table>
+
+    <div class="callout">
+      <strong>Estimated hardware total:</strong> Around <strong>$210 - $285 CAD</strong> for everything from scratch (including remote, battery, and charger - which you only buy once; every extra hovercar Coby builds later costs much less because he already has the charger and remote!). *Less if Coby already has Red/Black PLA on hand.
+    </div>
+
+    <div class="next-box">
+      <h3>Before We Order a Single Part</h3>
+      <p>Tell me what Coby thinks of the front and rear photos above:</p>
+      <ul>
+        <li>Does this look like the exact red RC hovercar Coby wants to build (or should we tweak the proportions, lights, bolsters, or nose badge)?</li>
+        <li>Once Coby approves the look, I'll put together the exact Canada buy links (checking every connector so there's minimal/zero soldering) and start designing the custom Bambu Lab A1 mini printable STL files!</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="lightbox" id="lightbox" onclick="closeLightbox()">
+    <button class="lightbox-close" type="button" onclick="closeLightbox()">Close &times;</button>
+    <img id="lightbox-img" src="" alt="Zoomed RC hovercar render" />
+  </div>
+
+  <script>
+    function openLightbox(src) {
+      document.getElementById('lightbox-img').src = src;
+      document.getElementById('lightbox').classList.add('open');
+    }
+    function closeLightbox() {
+      document.getElementById('lightbox').classList.remove('open');
+    }
+    document.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') closeLightbox();
+    });
+  </script>
+</body>
+</html>
