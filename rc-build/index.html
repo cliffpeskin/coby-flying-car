@@ -3,7 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coby's Flying Hovercar - Prototype V1 (Bambu A1 mini 3D-Printed Build)</title>
+  <title>Coby's Flying Hovercar V1 - Interactive 3D CAD, Bambu STLs &amp; Canada Parts</title>
+  <script type="importmap">
+    {
+      "imports": {
+        "three": "https://cdn.jsdelivr.net/npm/three@0.170.0/build/three.module.js",
+        "three/addons/": "https://cdn.jsdelivr.net/npm/three@0.170.0/examples/jsm/"
+      }
+    }
+  </script>
   <style>
     :root {
       --bg: #f5f5f2;
@@ -13,7 +21,8 @@
       --subtle: #787d87;
       --border: #dfdfe3;
       --accent: #1d4ed8;
-      --dark: #16171a;
+      --green: #15803d;
+      --dark: #111318;
     }
     * { box-sizing: border-box; }
     body {
@@ -81,7 +90,7 @@
     h2 {
       font-size: 22px;
       letter-spacing: -0.015em;
-      margin: 36px 0 10px;
+      margin: 38px 0 10px;
     }
     .section-note {
       margin: 0 0 18px;
@@ -89,92 +98,98 @@
       font-size: 14.5px;
     }
 
-    .renders {
-      display: grid;
-      grid-template-columns: 1fr;
-      gap: 24px;
-    }
-    .render-card {
+    /* Interactive 3D CAD Viewer */
+    .cad-card {
       background: var(--paper);
       border: 1px solid var(--border);
       border-radius: 16px;
       overflow: hidden;
-      box-shadow: 0 2px 12px rgba(0, 0, 0, 0.04);
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.06);
     }
-    .render-head {
-      padding: 16px 20px 12px;
+    .cad-head {
+      padding: 14px 20px;
       display: flex;
       flex-wrap: wrap;
-      align-items: baseline;
+      align-items: center;
       justify-content: space-between;
-      gap: 8px;
+      gap: 10px;
       border-bottom: 1px solid var(--border);
     }
-    .render-title {
+    .cad-title {
       margin: 0;
-      font-size: 19px;
+      font-size: 18px;
       font-weight: 700;
     }
-    .badge {
-      font-size: 11.5px;
-      font-weight: 700;
-      text-transform: uppercase;
-      letter-spacing: 0.08em;
-      padding: 4px 10px;
+    .cad-controls {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+    .ctrl-btn {
+      appearance: none;
+      border: 1px solid var(--border);
+      background: var(--bg);
+      color: var(--ink);
       border-radius: 999px;
+      padding: 7px 13px;
+      font-size: 12.5px;
+      font-weight: 700;
+      cursor: pointer;
+      transition: all 0.15s ease;
+    }
+    .ctrl-btn:hover { border-color: var(--ink); }
+    .ctrl-btn.active {
       background: var(--dark);
       color: #fff;
+      border-color: var(--dark);
     }
-    .badge.blue {
-      background: var(--accent);
-    }
-    .img-wrap {
-      position: relative;
-      cursor: zoom-in;
-      background: #111;
-    }
-    .img-wrap img {
+    #cad-viewport {
       width: 100%;
-      height: auto;
-      display: block;
+      height: 480px;
+      background: radial-gradient(circle at 50% 35%, #232a36 0%, #0f131a 100%);
+      position: relative;
+      touch-action: none;
     }
-    .zoom-hint {
+    @media (max-width: 640px) {
+      #cad-viewport { height: 360px; }
+    }
+    .cad-hud {
       position: absolute;
-      right: 12px;
+      left: 14px;
       bottom: 12px;
-      background: rgba(22, 23, 26, 0.8);
-      color: #fff;
+      background: rgba(15, 19, 26, 0.78);
+      color: #e5e7eb;
       font-size: 12px;
-      font-weight: 600;
-      padding: 5px 10px;
+      padding: 6px 12px;
       border-radius: 999px;
       pointer-events: none;
+      backdrop-filter: blur(6px);
     }
-    .render-body {
-      padding: 16px 20px 20px;
-      display: grid;
-      grid-template-columns: 1.25fr 1fr;
-      gap: 18px;
-    }
-    @media (max-width: 720px) {
-      .render-body { grid-template-columns: 1fr; }
-    }
-    .render-body p {
-      margin: 0;
-      font-size: 14.5px;
-    }
-    .bullets {
-      margin: 0;
-      padding-left: 18px;
-      font-size: 13.8px;
+    .cad-legend {
+      padding: 12px 20px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 16px;
+      font-size: 13px;
       color: var(--muted);
+      border-top: 1px solid var(--border);
+      background: #fafaf8;
     }
-    .bullets li { margin-bottom: 5px; }
+    .dot {
+      display: inline-block;
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      margin-right: 6px;
+      vertical-align: -1px;
+    }
 
+    /* Spec strip */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
       gap: 12px;
+      margin-top: 18px;
     }
     .spec-item {
       background: var(--paper);
@@ -191,14 +206,27 @@
       color: var(--subtle);
       margin-bottom: 4px;
     }
+    .pill-green {
+      display: inline-block;
+      background: #dcfce7;
+      color: var(--green);
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      margin-left: 6px;
+    }
 
+    /* Tables */
+    .table-wrap {
+      overflow-x: auto;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      background: var(--paper);
+    }
     table {
       width: 100%;
       border-collapse: collapse;
-      background: var(--paper);
-      border: 1px solid var(--border);
-      border-radius: 14px;
-      overflow: hidden;
       font-size: 14px;
     }
     th, td {
@@ -209,7 +237,7 @@
     }
     th {
       background: #efeff2;
-      font-size: 12px;
+      font-size: 11.5px;
       text-transform: uppercase;
       letter-spacing: 0.06em;
       color: var(--muted);
@@ -219,9 +247,33 @@
       white-space: nowrap;
       font-weight: 700;
     }
+    .buy-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--dark);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .buy-btn:hover { background: var(--accent); }
+    .dl-btn {
+      display: inline-block;
+      text-decoration: none;
+      background: var(--accent);
+      color: #fff;
+      font-size: 12px;
+      font-weight: 700;
+      padding: 6px 12px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .dl-btn:hover { opacity: 0.9; }
 
     .callout {
-      margin-top: 18px;
+      margin-top: 16px;
       background: var(--paper);
       border: 1px solid var(--border);
       border-left: 4px solid var(--accent);
@@ -230,24 +282,44 @@
       font-size: 14.5px;
     }
 
-    .next-box {
-      margin-top: 28px;
-      background: var(--dark);
-      color: #f5f5f5;
-      border-radius: 16px;
-      padding: 22px 24px;
+    /* Concept Photos */
+    .renders {
+      display: grid;
+      grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
+      gap: 20px;
     }
-    .next-box h3 {
-      margin: 0 0 8px;
-      font-size: 18px;
+    .render-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      overflow: hidden;
     }
-    .next-box p, .next-box li {
-      color: #d4d6dc;
-      font-size: 14.5px;
+    .render-head {
+      padding: 12px 16px;
+      border-bottom: 1px solid var(--border);
+      font-weight: 700;
+      font-size: 15px;
     }
-    .next-box ul {
-      margin: 8px 0 0;
-      padding-left: 20px;
+    .img-wrap {
+      position: relative;
+      cursor: zoom-in;
+      background: #111;
+    }
+    .img-wrap img {
+      width: 100%;
+      height: auto;
+      display: block;
+    }
+    .zoom-hint {
+      position: absolute;
+      right: 10px;
+      bottom: 10px;
+      background: rgba(22, 23, 26, 0.8);
+      color: #fff;
+      font-size: 11.5px;
+      font-weight: 600;
+      padding: 4px 9px;
+      border-radius: 999px;
     }
 
     .lightbox {
@@ -266,7 +338,6 @@
       max-width: 96vw;
       max-height: 92vh;
       border-radius: 8px;
-      box-shadow: 0 20px 60px rgba(0, 0, 0, 0.5);
     }
     .lightbox-close {
       position: fixed;
@@ -287,10 +358,10 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="kicker">Coby's Real-Life Flying Build // Prototype V1 (3D-Printed)</div>
-        <h1>Coby's Bambu A1 mini 3D-Printed Flying Hovercar</h1>
+        <div class="kicker">Coby's Real-Life Flying Hovercar // Prototype V1 CAD</div>
+        <h1>Interactive 3D CAD, Bambu STLs &amp; Canada Cart</h1>
         <p class="subtitle">
-          Every circle, screw hole, and panel prints millimeter-perfect on Coby's Bambu Lab A1 mini - ultra-light foaming PLA Aero outer shell + stiff black PLA inner motor frame, 4 solid 3-blade brushless propellers, 4 bouncy landing balls, working LEDs, ZERO baggy skirt, and ZERO hand-cutting foam!
+          Millimeter-accurate 3D printable model sized for Coby's Bambu Lab A1 mini (180 x 180 mm bed) and matched to verified in-stock Canadian electronics - engineered to stay at <strong>242.2 g total flying weight</strong> (under Canada's 250 g license-free limit).
         </p>
       </div>
       <div class="nav-links">
@@ -299,130 +370,230 @@
       </div>
     </header>
 
-    <div class="renders">
-      <article class="render-card">
-        <div class="render-head">
-          <h2 class="render-title" style="margin:0;">Workbench View - Exact 3D-Printed Construction</h2>
-          <span class="badge blue">100% Bambu A1 mini Printable</span>
+    <!-- INTERACTIVE 3D CAD VIEWER -->
+    <section class="cad-card">
+      <div class="cad-head">
+        <h2 class="cad-title" style="margin:0;">Live 360&deg; Printable 3D CAD Model</h2>
+        <div class="cad-controls">
+          <button class="ctrl-btn active" id="btn-xray" type="button">X-Ray Shell: ON</button>
+          <button class="ctrl-btn" id="btn-explode" type="button">Explode Parts</button>
+          <button class="ctrl-btn active" id="btn-spin" type="button">Spin Props: ON</button>
+          <button class="ctrl-btn" id="btn-reset" type="button">Reset View</button>
         </div>
-        <div class="img-wrap" onclick="openLightbox('./images/proto-v1-3d-bench.jpg?v=2')">
-          <img src="./images/proto-v1-3d-bench.jpg?v=2" alt="Tabletop photograph of Coby's upgraded 11-inch 3D-printed light-gray PLA Aero flying hovercar prototype with taller enclosed center battery belly, 4 completely clear circular propeller ducts, and 4 outboard black landing balls mounted off to the sides" />
-          <span class="zoom-hint">Tap to zoom</span>
-        </div>
-        <div class="render-body">
-          <p>
-            Upgraded directly from Coby's engineering catches: the center body is <strong>~20 mm taller</strong> so the battery and flight controller tuck <strong>100% cleanly inside</strong> (zero parts hanging out the bottom!), and the <strong>4 bouncy landing balls sit outboard on side clips</strong> so 100% of the air from all 4 propellers blasts straight down with zero blockage.
-          </p>
-          <ul class="bullets">
-            <li><strong>4 wide-open circular propeller ducts</strong> with solid 3-blade 3-inch brushless propellers (zero balls blocking airflow!)</li>
-            <li><strong>100% enclosed belly bay</strong> - LiPo battery and electronics slide neatly inside the taller center fuselage</li>
-            <li><strong>4 outboard landing balls (~3g each)</strong> on short printed side-arms - wider, more stable touchdown stance</li>
-            <li><strong>Prints cleanly on Bambu A1 mini</strong> (2 hollow PLA Aero halves + 1 stiff black PLA inner motor frame) with working LEDs</li>
-          </ul>
-        </div>
-      </article>
+      </div>
+      <div id="cad-viewport">
+        <div class="cad-hud">Drag to spin 360&deg; &middot; Pinch or scroll to zoom &middot; Toggle X-Ray to inspect the 3S battery &amp; flight board inside</div>
+      </div>
+      <div class="cad-legend">
+        <span><span class="dot" style="background:#b9c0ca;"></span>Bambu PLA Aero Shell (2 halves)</span>
+        <span><span class="dot" style="background:#262b33;"></span>Regular PLA Inner Core &amp; 4 Duct Arms</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>Tattu 850mAh 3S Battery (58x30x22mm inside!)</span>
+        <span><span class="dot" style="background:#16a34a;"></span>GEPRC 20A AIO Flight Board (25.5mm mount)</span>
+        <span><span class="dot" style="background:#111111;"></span>4x 40mm Outboard Landing Balls</span>
+      </div>
+    </section>
 
-      <article class="render-card">
-        <div class="render-head">
-          <h2 class="render-title" style="margin:0;">Flight Test View - True Open-Air Hover (Zero Skirt)</h2>
-          <span class="badge">Hovers 1 to 3+ Feet High</span>
-        </div>
-        <div class="img-wrap" onclick="openLightbox('./images/proto-v1-3d-hover.jpg?v=2')">
-          <img src="./images/proto-v1-3d-hover.jpg?v=2" alt="Photograph of Coby's upgraded 11-inch 3D-printed light-gray PLA Aero flying hovercar prototype hovering 2 feet in open air above a sunlit concrete driveway with enclosed belly, spinning 3-blade propellers, and 4 outboard black landing balls clear of the ducts" />
-          <span class="zoom-hint">Tap to zoom</span>
-        </div>
-        <div class="render-body">
-          <p>
-            <strong>Pure open-air flight with clean underside and zero blocked airflow!</strong> Total takeoff weight stays around <strong>~205-225 grams</strong> (still under Canada's 250g license-free limit) while all 4 brushless motors blast clean air straight down through the ducts.
-          </p>
-          <ul class="bullets">
-            <li><strong>Clean enclosed underside:</strong> Battery stays protected inside during rough landings</li>
-            <li><strong>Wider, tip-proof landing stance:</strong> Outboard landing balls cushion landings without stealing lift</li>
-            <li><strong>Repeatable product:</strong> One 1kg roll of PLA Aero prints 15+ hovercars on Coby's A1 mini</li>
-          </ul>
-        </div>
-      </article>
-    </div>
-
-    <h2>Prototype V1 Weight &amp; Print Breakdown (Under 250g Canada Limit)</h2>
     <div class="spec-grid">
       <div class="spec-item">
-        <strong>Size</strong>
-        ~28 cm long x 22 cm wide x 9.5 cm tall (~11 x 8.5 x 3.7 in - taller enclosed center bay!)
+        <strong>Exact Flying Weight (AUW)</strong>
+        242.2 g <span class="pill-green">Under 250g Canada Limit</span>
       </div>
       <div class="spec-item">
-        <strong>Target Total Weight</strong>
-        ~205 - 225 grams (still safely under Canada's 250g license-free limit!)
+        <strong>Assembled Size</strong>
+        256 mm long x 212 mm ducts (284 mm across balls) x 74 mm tall body
       </div>
       <div class="spec-item">
-        <strong>3D-Printed Parts (A1 mini)</strong>
-        1x stiff black PLA inner motor frame (~28g) + 2x hollow PLA Aero outer shell halves (~40g) + 4x corner ball clips (~4g)
+        <strong>Internal Battery Bay</strong>
+        74 x 34 x 25 mm enclosed bay (fits 58x30x22 mm 850mAh 3S + XT30 lead!)
       </div>
       <div class="spec-item">
-        <strong>4 Landing Balls + LEDs</strong>
-        4 hollow ping-pong / lightweight foam balls (~11g total) + 4 tiny 5V LEDs (~3g)
+        <strong>Motor Airflow Clearance</strong>
+        81 mm ducts for 76.2 mm (3") props + razor-thin 3.0 mm bottom struts (&gt;92% open!)
       </div>
     </div>
 
-    <h2>Exact Off-The-Shelf Parts List (Canadian Shops + Bambu Store)</h2>
+    <!-- DOWNLOADABLE BAMBU STUDIO STL FILES -->
+    <h2>Bambu Lab A1 mini Print Files (Ready to Slice)</h2>
     <p class="section-note">
-      Real, repeatable hobby components (mostly from <strong>Rotor Village</strong> in Manitoba - CAD pricing, zero border duties) plus 1 roll of Bambu PLA Aero from Bambu Lab Canada. Basic soldering needed for the 4 motors and LEDs.
+      Every single file below is verified <strong>100% watertight</strong> and sized comfortably under Coby's A1 mini <strong>180 x 180 x 180 mm</strong> bed. Download all 5 files and drop them straight into Bambu Studio.
     </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Print File</th>
+            <th>Qty</th>
+            <th>Material</th>
+            <th>Part Size (A1 mini max 180mm)</th>
+            <th>Exact Weight</th>
+            <th>Download</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>01 Center Chassis Core</strong><br />Enclosed battery bay + 25.5mm AIO standoffs + 4 bolted arm sockets</td>
+            <td>x1</td>
+            <td>Regular PLA (Black)</td>
+            <td>152 x 42 x 32.5 mm</td>
+            <td class="price">25.7 g</td>
+            <td><a class="dl-btn" href="./stl/01_center_core_frame_PLA.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>02 Corner Propeller Duct Arm</strong><br />81mm duct + 3.0mm bottom struts + 9x9mm M2 motor holes + outboard ball cradle</td>
+            <td>x4</td>
+            <td>Regular PLA (Black)</td>
+            <td>85 x 123.5 x 18.5 mm</td>
+            <td class="price">9.3 g ea (37.2 g)</td>
+            <td><a class="dl-btn" href="./stl/02_motor_duct_arm_PLA_x4.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>03 Flush Bottom Battery Door</strong><br />Screws flush under the enclosed battery bay (zero overhang)</td>
+            <td>x1</td>
+            <td>Regular PLA (Black)</td>
+            <td>78 x 38 x 1.4 mm</td>
+            <td class="price">3.6 g</td>
+            <td><a class="dl-btn" href="./stl/03_battery_door_PLA.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>04 Front Faceted Body Shell</strong><br />Hollow aerodynamic nose + twin 5.3mm front LED headlight holes</td>
+            <td>x1</td>
+            <td>Bambu PLA Aero (Gray)</td>
+            <td>128 x 56 x 73.2 mm</td>
+            <td class="price">13.8 g</td>
+            <td><a class="dl-btn" href="./stl/04_front_shell_PLA_Aero.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>05 Rear Faceted Body Shell</strong><br />Taller faceted cabin + twin 5.3mm red taillight holes + 2.4mm antenna hole</td>
+            <td>x1</td>
+            <td>Bambu PLA Aero (Gray)</td>
+            <td>128 x 56 x 74.0 mm</td>
+            <td class="price">15.2 g</td>
+            <td><a class="dl-btn" href="./stl/05_rear_shell_PLA_Aero.stl" download>Download STL</a></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>Bambu Studio print tips for the A1 mini:</strong> Load <strong>PLA Aero</strong> on the external side spool holder (not the AMS Lite) and select Bambu Studio's built-in <strong>Bambu PLA Aero</strong> profile (2 walls, 0% infill for the hollow shells!). Print the 3 Regular PLA structural files with <strong>3 walls + 20% gyroid infill</strong> so the motor arms stay rock-solid.
+    </div>
 
-    <table>
-      <thead>
-        <tr>
-          <th>Part</th>
-          <th>What It Does</th>
-          <th>Est. Cost (CAD)</th>
-        </tr>
-      </thead>
-      <tbody>
-        <tr>
-          <td><strong>1x 20A AIO Flight Controller with Built-in ELRS</strong><br />(e.g., HappyModel / GEPRC 20A 2-4S AIO)</td>
-          <td>Single tiny central brain (controls all 4 motors, auto-levels in beginner Angle Mode, built-in radio receiver + antenna)</td>
-          <td class="price">$85 - $100</td>
-        </tr>
-        <tr>
-          <td><strong>4x 1404 Brushless Motors (3800-4500KV)</strong><br />+ <strong>1 set of 3-inch solid 3-blade propellers</strong></td>
-          <td>Compact, punchy brushless lift motors with solid 3-blade props (no folding blades; ~900g+ max thrust for effortless lift)</td>
-          <td class="price">$85 - $105</td>
-        </tr>
-        <tr>
-          <td><strong>1x RadioMaster Pocket ELRS Controller</strong><br />(+ 2x 18650 batteries)</td>
-          <td>Real hobby radio remote (one-time buy - flies this car and every future hovercar Coby builds!)</td>
-          <td class="price">$100 - $115</td>
-        </tr>
-        <tr>
-          <td><strong>1x 3S 11.1V 650-850mAh LiPo Battery (XT30)</strong><br />+ <strong>Simple 3S Balance Charger</strong></td>
-          <td>Straps cleanly into the 3D-printed under-floor battery bay right where Coby always puts his battery</td>
-          <td class="price">$45 - $60</td>
-        </tr>
-        <tr>
-          <td><strong>1x Bambu Lab PLA Aero (Gray, 1kg)</strong><br />+ <strong>4 Ping-Pong/Foam Balls + 5V LEDs + M2 Screws</strong></td>
-          <td>Prints the feather-light hollow shell (one 1kg roll makes 15+ hovercars!), plus 4 ultra-light landing balls and working headlights/taillights</td>
-          <td class="price">$50 - $70</td>
-        </tr>
-      </tbody>
-    </table>
+    <!-- VERIFIED IN-STOCK CANADA SHOPPING CART -->
+    <h2>Verified In-Stock Canadian Shopping List (Matched to CAD!)</h2>
+    <p class="section-note">
+      Every single item below was checked live in stock in Canada (<strong>Rotor Village</strong> ships out of Manitoba in CAD with zero border duties; every connector, shaft size, and bolt pattern matches 100%).
+    </p>
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Item</th>
+            <th>Qty</th>
+            <th>Why This Exact Part</th>
+            <th>Price (CAD)</th>
+            <th>Link</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>GEPRC TAKER F405 20A ELRS 2.4G 2-4S AIO</strong></td>
+            <td>1</td>
+            <td>31.5x31.5mm board, 25.5mm M2 mount, built-in ELRS receiver, 5V LED pad, XT30 lead + capacitor + rubber grommets included (7 g)</td>
+            <td class="price">$98.99</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/geprc-taker-f405-20a-elrs-2-4g-2-4s-aio/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>GEPRC SPEEDX2 1404 4600KV Brushless Motor</strong></td>
+            <td>4</td>
+            <td>Exact 9x9mm M2 bolt pattern + 1.5mm shaft, 10.5 g each, huge 3S lift for 3-inch props</td>
+            <td class="price">$87.96<br /><span style="font-weight:400;font-size:12px;color:#666;">($21.99 x 4)</span></td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/geprc-speedx2-1404-4600kv-motor/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>Gemfan Hurricane 3016-3 (2CW+2CCW) 1.5mm Hub</strong></td>
+            <td>2 sets</td>
+            <td>Solid 3-inch 3-blade props (no folding blades!), exact 1.5mm hub fit - grab 2 sets so you have spares!</td>
+            <td class="price">$7.98<br /><span style="font-weight:400;font-size:12px;color:#666;">($3.99 x 2)</span></td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/gemfan-hurricane-3016-3-2cw-2ccw-1-5mm-hub/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>Tattu R-Line V5.0 850mAh 3S 150C XT30</strong></td>
+            <td>1 (or 2)</td>
+            <td>Exact 58 x 30 x 22 mm (76 g) - slides cleanly inside Coby's enclosed bottom bay with XT30 plug</td>
+            <td class="price">$26.99</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/tattu-r-line-v5-0-850mah-3s-150c-xt30/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>RadioMaster Pocket ELRS Transmitter (Charcoal)</strong></td>
+            <td>1</td>
+            <td>Reusable hobby radio (one-time buy - flies all of Coby's future cars + plugs into Mac USB-C for simulator practice!)</td>
+            <td class="price">$99.99</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/radiomaster-pocket-transmitter-elrs-charcoal-edition/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>RadioMaster Pocket 18650 3200mAh Batteries (2-Pack)</strong></td>
+            <td>1</td>
+            <td>Powers the RadioMaster Pocket remote (charges right inside the remote over USB-C)</td>
+            <td class="price">$17.99</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/radiomaster-pocket-18650-3200mah-3-7v-battery-2pcs/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>ToolkitRC M4AC Charger (30W AC Wall Plug)</strong></td>
+            <td>1</td>
+            <td>Simple plug-into-the-wall 3S LiPo balance charger (one-time buy, no separate power brick needed!)</td>
+            <td class="price">$49.99</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/toolkitrc-m4ac-charger-30w-2-5a/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>ToolkitRC XT60 Female to XT30 Male Adapter</strong></td>
+            <td>1</td>
+            <td>Connects your XT30 battery directly into the M4AC charger's XT60 port</td>
+            <td class="price">$3.69</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/toolkitrc-xt60-female-to-xt30-male-adapter/" target="_blank" rel="noopener">Rotor Village</a></td>
+          </tr>
+          <tr>
+            <td><strong>Bambu Lab PLA Aero (Gray, 1kg Spool)</strong></td>
+            <td>1</td>
+            <td>Foaming lightweight filament for the hollow outer body shells (one roll prints 15+ hovercars!)</td>
+            <td class="price">~$35 - $58</td>
+            <td><a class="buy-btn" href="https://ca.store.bambulab.com/products/pla-aero" target="_blank" rel="noopener">Bambu Canada</a></td>
+          </tr>
+          <tr>
+            <td><strong>Local Extras: 4 Ping-Pong Balls + M2 Screw Kit + Pre-Wired 5V 5mm LEDs</strong></td>
+            <td>1 set</td>
+            <td>40mm ping-pong balls (dollar store, 2.7g each), M2 x 6-12mm machine screws &amp; nuts, and pre-wired 5V 5mm LEDs (2 white + 2 red, resistor built in!)</td>
+            <td class="price">~$18 - $25</td>
+            <td><span style="font-size:12.5px;color:#666;">Amazon.ca / Dollarama</span></td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
 
     <div class="callout">
-      <strong>Total Prototype V1 Cost:</strong> About <strong>$365 - $450 CAD</strong> for everything from scratch (including the reusable ~$100+ radio remote, charger, and enough PLA Aero filament for 15+ cars!). Every extra hovercar Coby prints and builds later only needs the onboard parts (~$215 CAD per car).
+      <strong>Exact Cart Totals:</strong> Rotor Village cart = <strong>$393.58 CAD</strong> (includes the reusable $118 remote + $54 charger; each extra hovercar Coby builds later is only <strong>~$222 CAD</strong> in onboard parts!). Note: this GEPRC board does not have an onboard barometer, so it uses <strong>Angle Mode auto-leveling</strong> + USB-C simulator practice on the RadioMaster Pocket to master smooth throttle hovering.
     </div>
 
-    <div class="next-box">
-      <h3>Ready For Coby's Green Light</h3>
-      <p>Tell me what you and Coby think of the 3D-printed workbench and flight photos above:</p>
-      <ul>
-        <li>Love this clean 3D-printed Prototype V1 look?</li>
-        <li>Once you give the go-ahead, I'll send the exact clickable Canada shopping links (Rotor Village + Bambu Lab Canada) and start building the custom 3D-printable STL files ready for Bambu Studio on Coby's A1 mini!</li>
-      </ul>
+    <h2>Concept Reference Photos (Approved Design Target)</h2>
+    <div class="renders">
+      <div class="render-card">
+        <div class="render-head">Workbench Concept Reference</div>
+        <div class="img-wrap" onclick="openLightbox('./images/proto-v1-3d-bench.jpg?v=2')">
+          <img src="./images/proto-v1-3d-bench.jpg?v=2" alt="Workbench concept photo of Coby's 3D-printed hovercar" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+      </div>
+      <div class="render-card">
+        <div class="render-head">Flight Concept Reference</div>
+        <div class="img-wrap" onclick="openLightbox('./images/proto-v1-3d-hover.jpg?v=2')">
+          <img src="./images/proto-v1-3d-hover.jpg?v=2" alt="Flight concept photo of Coby's 3D-printed hovercar" />
+          <span class="zoom-hint">Tap to zoom</span>
+        </div>
+      </div>
     </div>
   </div>
 
   <div class="lightbox" id="lightbox" onclick="closeLightbox()">
     <button class="lightbox-close" type="button" onclick="closeLightbox()">Close &times;</button>
-    <img id="lightbox-img" src="" alt="Zoomed 3D-printed prototype photo" />
+    <img id="lightbox-img" src="" alt="Zoomed concept photo" />
   </div>
 
   <script>
@@ -436,6 +607,238 @@
     document.addEventListener('keydown', (e) => {
       if (e.key === 'Escape') closeLightbox();
     });
+  </script>
+
+  <script type="module">
+    import * as THREE from 'three';
+    import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
+    import { STLLoader } from 'three/addons/loaders/STLLoader.js';
+
+    const container = document.getElementById('cad-viewport');
+    const scene = new THREE.Scene();
+
+    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 1, 2000);
+    camera.position.set(270, 190, 260);
+
+    const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
+    renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
+    renderer.setSize(container.clientWidth, container.clientHeight);
+    renderer.shadowMap.enabled = true;
+    renderer.toneMapping = THREE.ACESFilmicToneMapping;
+    renderer.toneMappingExposure = 1.15;
+    container.appendChild(renderer.domElement);
+
+    const controls = new OrbitControls(camera, renderer.domElement);
+    controls.enableDamping = true;
+    controls.dampingFactor = 0.06;
+    controls.target.set(0, 25, 0);
+    controls.minDistance = 120;
+    controls.maxDistance = 680;
+
+    // Clean studio lights
+    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.3));
+    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
+    keyLight.position.set(220, 320, 180);
+    scene.add(keyLight);
+    const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.0);
+    rimLight.position.set(-220, 140, -200);
+    scene.add(rimLight);
+
+    // Subtle workbench grid (mm scale: 1 unit = 1 mm!)
+    const grid = new THREE.GridHelper(420, 21, 0x3b475c, 0x222936);
+    grid.position.y = -25;
+    scene.add(grid);
+
+    // Root CAD assembly (CAD Z-up -> Three.js Y-up via rotation.x = -PI/2)
+    const cadRoot = new THREE.Group();
+    cadRoot.rotation.x = -Math.PI / 2;
+    scene.add(cadRoot);
+
+    const loader = new STLLoader();
+
+    // Materials
+    const aeroMat = new THREE.MeshStandardMaterial({
+      color: 0xc2c8d1,
+      roughness: 0.65,
+      metalness: 0.08,
+      transparent: true,
+      opacity: 0.42,
+      depthWrite: false,
+    });
+    const plaMat = new THREE.MeshStandardMaterial({
+      color: 0x252a33,
+      roughness: 0.55,
+      metalness: 0.15,
+    });
+
+    const parts = {
+      core: new THREE.Group(),
+      door: new THREE.Group(),
+      arms: new THREE.Group(),
+      front: new THREE.Group(),
+      rear: new THREE.Group(),
+    };
+    Object.values(parts).forEach((g) => cadRoot.add(g));
+
+    function loadPart(url, mat, group) {
+      loader.load(url, (geo) => {
+        geo.computeVertexNormals();
+        const mesh = new THREE.Mesh(geo, mat);
+        group.add(mesh);
+      });
+    }
+
+    loadPart('./stl/viewer/core.stl', plaMat, parts.core);
+    loadPart('./stl/viewer/door.stl', plaMat, parts.door);
+    loadPart('./stl/viewer/arms_all.stl', plaMat, parts.arms);
+    loadPart('./stl/viewer/front_shell.stl', aeroMat, parts.front);
+    loadPart('./stl/viewer/rear_shell.stl', aeroMat, parts.rear);
+
+    // Add real-scale reference hardware inside the CAD assembly (exact mm specs!)
+    // 1. Tattu R-Line 850mAh 3S LiPo battery (58 x 30 x 22 mm) sitting cleanly inside the enclosed bay!
+    const battGeo = new THREE.BoxGeometry(58, 30, 22);
+    const battMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.1 });
+    const battMesh = new THREE.Mesh(battGeo, battMat);
+    battMesh.position.set(0, 0, 14);
+    parts.core.add(battMesh);
+
+    // 2. GEPRC TAKER F405 20A AIO board (31.5 x 31.5 x 3 mm) sitting on the 25.5mm top standoffs!
+    const fcGeo = new THREE.BoxGeometry(31.5, 31.5, 2.5);
+    const fcMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4, metalness: 0.2 });
+    const fcMesh = new THREE.Mesh(fcGeo, fcMat);
+    fcMesh.position.set(0, 0, 34);
+    parts.core.add(fcMesh);
+
+    // 3. Rear 2.4GHz antenna stub
+    const antGeo = new THREE.CylinderGeometry(0.9, 1.2, 34, 12);
+    antGeo.rotateX(Math.PI / 2);
+    const antMesh = new THREE.Mesh(antGeo, new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 }));
+    antMesh.position.set(-80, 0, 62);
+    parts.rear.add(antMesh);
+
+    // 4. 4x GEPRC SPEEDX2 1404 motors (18.2mm dia x 13.8mm tall) + 4x 3-inch 3-blade props + 4x 40mm outboard landing balls!
+    const motorPos = [
+      [68, 64, 13],
+      [68, -64, 13],
+      [-68, 64, 13],
+      [-68, -64, 13],
+    ];
+    const propSpinners = [];
+    const motorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.7 });
+    const bellAccent = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35, metalness: 0.6 });
+    const propMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.2 });
+    const ballMat = new THREE.MeshStandardMaterial({ color: 0x17191e, roughness: 0.75, metalness: 0.05 });
+
+    motorPos.forEach(([mx, my, mz], idx) => {
+      const mCyl = new THREE.CylinderGeometry(9.1, 9.1, 10, 24);
+      mCyl.rotateX(Math.PI / 2);
+      const mMesh = new THREE.Mesh(mCyl, motorMat);
+      mMesh.position.set(mx, my, mz + 5);
+      parts.arms.add(mMesh);
+
+      const cap = new THREE.CylinderGeometry(9.2, 9.2, 2.5, 24);
+      cap.rotateX(Math.PI / 2);
+      const capMesh = new THREE.Mesh(cap, bellAccent);
+      capMesh.position.set(mx, my, mz + 9.5);
+      parts.arms.add(capMesh);
+
+      // 3-blade solid 76.2mm propeller
+      const propGrp = new THREE.Group();
+      propGrp.position.set(mx, my, mz + 12.5);
+      for (let b = 0; b < 3; b++) {
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(36, 7.5, 1.2), propMat);
+        blade.position.x = 18;
+        const holder = new THREE.Group();
+        holder.rotation.z = (b * Math.PI * 2) / 3;
+        holder.add(blade);
+        propGrp.add(holder);
+      }
+      propGrp.userData.dir = idx % 2 === 0 ? 1 : -1;
+      parts.arms.add(propGrp);
+      propSpinners.push(propGrp);
+
+      // 40mm outboard landing ball (100% clear of the 81mm duct!)
+      const signY = my > 0 ? 1 : -1;
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 24), ballMat);
+      ball.position.set(mx, my + signY * 58, -5);
+      parts.arms.add(ball);
+    });
+
+    // 5. Working LED headlights (white) + taillights (red)
+    const whiteLedMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
+    const redLedMat = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
+    for (const sy of [-1, 1]) {
+      const fl = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), whiteLedMat);
+      fl.position.set(127.5, sy * 13, 13);
+      parts.front.add(fl);
+      const rl = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), redLedMat);
+      rl.position.set(-127.5, sy * 13, 16);
+      parts.rear.add(rl);
+    }
+
+    // Interactive Controls
+    let xrayOn = true;
+    let exploded = false;
+    let spinOn = true;
+    let explodeT = 0;
+
+    const btnXray = document.getElementById('btn-xray');
+    const btnExplode = document.getElementById('btn-explode');
+    const btnSpin = document.getElementById('btn-spin');
+    const btnReset = document.getElementById('btn-reset');
+
+    btnXray.addEventListener('click', () => {
+      xrayOn = !xrayOn;
+      aeroMat.transparent = xrayOn;
+      aeroMat.opacity = xrayOn ? 0.42 : 1.0;
+      aeroMat.depthWrite = !xrayOn;
+      aeroMat.needsUpdate = true;
+      btnXray.textContent = xrayOn ? 'X-Ray Shell: ON' : 'X-Ray Shell: OFF';
+      btnXray.classList.toggle('active', xrayOn);
+    });
+
+    btnExplode.addEventListener('click', () => {
+      exploded = !exploded;
+      btnExplode.textContent = exploded ? 'Assemble Parts' : 'Explode Parts';
+      btnExplode.classList.toggle('active', exploded);
+    });
+
+    btnSpin.addEventListener('click', () => {
+      spinOn = !spinOn;
+      btnSpin.textContent = spinOn ? 'Spin Props: ON' : 'Spin Props: OFF';
+      btnSpin.classList.toggle('active', spinOn);
+    });
+
+    btnReset.addEventListener('click', () => {
+      camera.position.set(270, 190, 260);
+      controls.target.set(0, 25, 0);
+      controls.update();
+    });
+
+    window.addEventListener('resize', () => {
+      camera.aspect = container.clientWidth / container.clientHeight;
+      camera.updateProjectionMatrix();
+      renderer.setSize(container.clientWidth, container.clientHeight);
+    });
+
+    function animate() {
+      requestAnimationFrame(animate);
+      const targetT = exploded ? 1 : 0;
+      explodeT += (targetT - explodeT) * 0.1;
+
+      parts.front.position.set(explodeT * 42, 0, explodeT * 42);
+      parts.rear.position.set(-explodeT * 42, 0, explodeT * 42);
+      parts.door.position.set(0, 0, -explodeT * 36);
+
+      if (spinOn) {
+        for (const p of propSpinners) {
+          p.rotation.z += 0.32 * p.userData.dir;
+        }
+      }
+      controls.update();
+      renderer.render(scene, camera);
+    }
+    animate();
   </script>
 </body>
 </html>

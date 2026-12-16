@@ -1,0 +1,138 @@
+{
+  "parts": [
+    {
+      "file": "01_center_core_frame_PLA.stl",
+      "label": "Skeletonized Center Chassis & Enclosed Battery Bay (Regular PLA, print x1)",
+      "size_mm": [
+        152.0,
+        42.0,
+        32.5
+      ],
+      "volume_cm3": 20.69,
+      "est_weight_g": 25.7,
+      "fits_a1_mini": true,
+      "watertight": true
+    },
+    {
+      "file": "02_motor_duct_arm_PLA_x4.stl",
+      "label": "Thin-Walled Propeller Duct + 3mm Struts + Outboard Ball Cradle (Regular PLA, print x4)",
+      "size_mm": [
+        85.0,
+        123.5,
+        18.5
+      ],
+      "volume_cm3": 7.47,
+      "est_weight_g": 9.3,
+      "fits_a1_mini": true,
+      "watertight": true
+    },
+    {
+      "file": "03_battery_door_PLA.stl",
+      "label": "Flush Bottom Battery Door (Regular PLA, print x1)",
+      "size_mm": [
+        78.0,
+        38.0,
+        1.4
+      ],
+      "volume_cm3": 2.91,
+      "est_weight_g": 3.6,
+      "fits_a1_mini": true,
+      "watertight": true
+    },
+    {
+      "file": "04_front_shell_PLA_Aero.stl",
+      "label": "Front Faceted Body Shell (Bambu PLA Aero, print x1)",
+      "size_mm": [
+        128.0,
+        56.0,
+        73.2
+      ],
+      "volume_cm3": 21.19,
+      "est_weight_g": 13.8,
+      "fits_a1_mini": true,
+      "watertight": true
+    },
+    {
+      "file": "05_rear_shell_PLA_Aero.stl",
+      "label": "Rear Faceted Body Shell (Bambu PLA Aero, print x1)",
+      "size_mm": [
+        128.0,
+        56.0,
+        74.0
+      ],
+      "volume_cm3": 23.46,
+      "est_weight_g": 15.2,
+      "fits_a1_mini": true,
+      "watertight": true
+    }
+  ],
+  "printed_weight_g": 95.5,
+  "electronics_weight_g": 146.7,
+  "total_auw_g": 242.2,
+  "under_250g_canada_limit": true,
+  "dims_mm": {
+    "length": 256.0,
+    "width_across_ducts": 211.4,
+    "width_across_balls": 284.0,
+    "height_body": 74.0,
+    "duct_id": 81.0,
+    "prop_dia": 76.2,
+    "battery_bay": [
+      74.0,
+      34.0,
+      25.0
+    ],
+    "fc_mount": [
+      25.5,
+      25.5
+    ],
+    "motor_mount": [
+      9.0,
+      9.0
+    ],
+    "motor_positions": [
+      [
+        68.0,
+        64.0,
+        13.0
+      ],
+      [
+        68.0,
+        -64.0,
+        13.0
+      ],
+      [
+        -68.0,
+        64.0,
+        13.0
+      ],
+      [
+        -68.0,
+        -64.0,
+        13.0
+      ]
+    ],
+    "ball_positions": [
+      [
+        68.0,
+        122.0,
+        -12.0
+      ],
+      [
+        68.0,
+        -122.0,
+        -12.0
+      ],
+      [
+        -68.0,
+        122.0,
+        -12.0
+      ],
+      [
+        -68.0,
+        -122.0,
+        -12.0
+      ]
+    ]
+  }
+}
