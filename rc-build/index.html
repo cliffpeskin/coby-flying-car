@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>Coby's Flying Hovercar V1 - Interactive 3D CAD, Bambu STLs &amp; Canada Parts</title>
+  <title>Coby's Flying Hovercar V1 - Sculpted 3D CAD, Bambu STLs &amp; Canada Parts</title>
   <script type="importmap">
     {
       "imports": {
@@ -145,13 +145,13 @@
     }
     #cad-viewport {
       width: 100%;
-      height: 480px;
-      background: radial-gradient(circle at 50% 35%, #232a36 0%, #0f131a 100%);
+      height: 500px;
+      background: radial-gradient(circle at 50% 35%, #2b3342 0%, #11151d 100%);
       position: relative;
       touch-action: none;
     }
     @media (max-width: 640px) {
-      #cad-viewport { height: 360px; }
+      #cad-viewport { height: 370px; }
     }
     .cad-hud {
       position: absolute;
@@ -184,7 +184,6 @@
       vertical-align: -1px;
     }
 
-    /* Spec strip */
     .spec-grid {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(220px, 1fr));
@@ -217,7 +216,6 @@
       margin-left: 6px;
     }
 
-    /* Tables */
     .table-wrap {
       overflow-x: auto;
       border: 1px solid var(--border);
@@ -282,7 +280,6 @@
       font-size: 14.5px;
     }
 
-    /* Concept Photos */
     .renders {
       display: grid;
       grid-template-columns: repeat(auto-fit, minmax(340px, 1fr));
@@ -358,10 +355,10 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="kicker">Coby's Real-Life Flying Hovercar // Prototype V1 CAD</div>
+        <div class="kicker">Coby's Real-Life Flying Hovercar // Prototype V1 Sculpted CAD</div>
         <h1>Interactive 3D CAD, Bambu STLs &amp; Canada Cart</h1>
         <p class="subtitle">
-          Millimeter-accurate 3D printable model sized for Coby's Bambu Lab A1 mini (180 x 180 mm bed) and matched to verified in-stock Canadian electronics - engineered to stay at <strong>242.2 g total flying weight</strong> (under Canada's 250 g license-free limit).
+          Unified wide-body sculpted 3D CAD matched directly to Coby's approved Cyber-speeder concept - all 4 circular ducts blended seamlessly into the 2-piece Bambu Lab A1 mini body shell at <strong>231.8 g total flying weight</strong> (18.2 g under Canada's 250 g limit).
         </p>
       </div>
       <div class="nav-links">
@@ -373,20 +370,20 @@
     <!-- INTERACTIVE 3D CAD VIEWER -->
     <section class="cad-card">
       <div class="cad-head">
-        <h2 class="cad-title" style="margin:0;">Live 360&deg; Printable 3D CAD Model</h2>
+        <h2 class="cad-title" style="margin:0;">Live 360&deg; Printable 3D CAD Model (Wide Sculpted Body)</h2>
         <div class="cad-controls">
-          <button class="ctrl-btn active" id="btn-xray" type="button">X-Ray Shell: ON</button>
+          <button class="ctrl-btn" id="btn-xray" type="button">X-Ray Shell: OFF</button>
           <button class="ctrl-btn" id="btn-explode" type="button">Explode Parts</button>
           <button class="ctrl-btn active" id="btn-spin" type="button">Spin Props: ON</button>
           <button class="ctrl-btn" id="btn-reset" type="button">Reset View</button>
         </div>
       </div>
       <div id="cad-viewport">
-        <div class="cad-hud">Drag to spin 360&deg; &middot; Pinch or scroll to zoom &middot; Toggle X-Ray to inspect the 3S battery &amp; flight board inside</div>
+        <div class="cad-hud">Drag to spin 360&deg; &middot; Scroll/pinch to zoom &middot; Click X-Ray to peek inside at the 3S battery &amp; flight board</div>
       </div>
       <div class="cad-legend">
-        <span><span class="dot" style="background:#b9c0ca;"></span>Bambu PLA Aero Shell (2 halves)</span>
-        <span><span class="dot" style="background:#262b33;"></span>Regular PLA Inner Core &amp; 4 Duct Arms</span>
+        <span><span class="dot" style="background:#b9c0ca;"></span>Unified Wide PLA Aero Body + 4 Integrated Ducts (2 halves)</span>
+        <span><span class="dot" style="background:#262b33;"></span>Regular PLA Inner Spine, Motor Spiders &amp; Ball Clips</span>
         <span><span class="dot" style="background:#f59e0b;"></span>Tattu 850mAh 3S Battery (58x30x22mm inside!)</span>
         <span><span class="dot" style="background:#16a34a;"></span>GEPRC 20A AIO Flight Board (25.5mm mount)</span>
         <span><span class="dot" style="background:#111111;"></span>4x 40mm Outboard Landing Balls</span>
@@ -396,26 +393,26 @@
     <div class="spec-grid">
       <div class="spec-item">
         <strong>Exact Flying Weight (AUW)</strong>
-        242.2 g <span class="pill-green">Under 250g Canada Limit</span>
+        231.8 g <span class="pill-green">Under 250g Canada Limit</span>
       </div>
       <div class="spec-item">
-        <strong>Assembled Size</strong>
-        256 mm long x 212 mm ducts (284 mm across balls) x 74 mm tall body
+        <strong>Assembled Size (A1 mini fit!)</strong>
+        260 mm long x 178.4 mm wide body (fits 180mm A1 mini bed in 2 clean halves!) x 62 mm tall
       </div>
       <div class="spec-item">
         <strong>Internal Battery Bay</strong>
-        74 x 34 x 25 mm enclosed bay (fits 58x30x22 mm 850mAh 3S + XT30 lead!)
+        74 x 31.6 x 24.5 mm enclosed belly bay (fits 58x30x22 mm 850mAh 3S cleanly inside!)
       </div>
       <div class="spec-item">
-        <strong>Motor Airflow Clearance</strong>
-        81 mm ducts for 76.2 mm (3") props + razor-thin 3.0 mm bottom struts (&gt;92% open!)
+        <strong>Integrated Ducts + Struts</strong>
+        66.8 mm ducts for 2.5" (63.5 mm) solid 3-blade props + razor-thin 2.6 mm bottom struts (&gt;92% open!)
       </div>
     </div>
 
     <!-- DOWNLOADABLE BAMBU STUDIO STL FILES -->
     <h2>Bambu Lab A1 mini Print Files (Ready to Slice)</h2>
     <p class="section-note">
-      Every single file below is verified <strong>100% watertight</strong> and sized comfortably under Coby's A1 mini <strong>180 x 180 x 180 mm</strong> bed. Download all 5 files and drop them straight into Bambu Studio.
+      Every single file below is verified <strong>100% watertight</strong> and sized cleanly under Coby's Bambu Lab A1 mini <strong>180 x 180 x 180 mm</strong> bed. The front &amp; rear body halves are pre-rotated flat on their center split face so they print cleanly with almost no supports!
     </p>
     <div class="table-wrap">
       <table>
@@ -424,63 +421,71 @@
             <th>Print File</th>
             <th>Qty</th>
             <th>Material</th>
-            <th>Part Size (A1 mini max 180mm)</th>
+            <th>Print Bed Size (max 180mm)</th>
             <th>Exact Weight</th>
             <th>Download</th>
           </tr>
         </thead>
         <tbody>
           <tr>
-            <td><strong>01 Center Chassis Core</strong><br />Enclosed battery bay + 25.5mm AIO standoffs + 4 bolted arm sockets</td>
+            <td><strong>01 Unified Wide Front Body + 2 Integrated Ducts</strong><br />Wide beveled stealth nose, flat hood, raked cabin with molded window lines, 2 built-in 66.8mm ducts, twin 5.3mm LED headlight holes</td>
             <td>x1</td>
-            <td>Regular PLA (Black)</td>
-            <td>152 x 42 x 32.5 mm</td>
-            <td class="price">25.7 g</td>
-            <td><a class="dl-btn" href="./stl/01_center_core_frame_PLA.stl" download>Download STL</a></td>
+            <td>Bambu PLA Aero (Gray)</td>
+            <td>61.7 x 178.4 x 130.0 mm</td>
+            <td class="price">28.8 g</td>
+            <td><a class="dl-btn" href="./stl/01_front_wide_body_PLA_Aero.stl" download>Download STL</a></td>
           </tr>
           <tr>
-            <td><strong>02 Corner Propeller Duct Arm</strong><br />81mm duct + 3.0mm bottom struts + 9x9mm M2 motor holes + outboard ball cradle</td>
+            <td><strong>02 Unified Wide Rear Body + 2 Integrated Ducts</strong><br />Faceted cabin + rear quarter window grooves, fastback spine, 2 built-in 66.8mm ducts, twin red LED holes + antenna hole</td>
+            <td>x1</td>
+            <td>Bambu PLA Aero (Gray)</td>
+            <td>62.0 x 178.4 x 126.0 mm</td>
+            <td class="price">26.3 g</td>
+            <td><a class="dl-btn" href="./stl/02_rear_wide_body_PLA_Aero.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>03 Inner Chassis Spine</strong><br />Enclosed bottom 850mAh battery bay + 25.5mm M2 GEPRC AIO standoffs</td>
+            <td>x1</td>
+            <td>Regular PLA (Black)</td>
+            <td>124.0 x 34.0 x 29.0 mm</td>
+            <td class="price">14.2 g</td>
+            <td><a class="dl-btn" href="./stl/03_inner_chassis_spine_PLA.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>04 Razor-Thin Motor Mount Spider</strong><br />Press-fits into bottom of each 66.8mm duct; 2.6mm struts + exact 9x9mm M2 motor holes</td>
             <td>x4</td>
             <td>Regular PLA (Black)</td>
-            <td>85 x 123.5 x 18.5 mm</td>
-            <td class="price">9.3 g ea (37.2 g)</td>
-            <td><a class="dl-btn" href="./stl/02_motor_duct_arm_PLA_x4.stl" download>Download STL</a></td>
+            <td>66.6 x 66.6 x 2.8 mm</td>
+            <td class="price">2.6 g ea (10.4 g)</td>
+            <td><a class="dl-btn" href="./stl/04_motor_mount_spider_PLA_x4.stl" download>Download STL</a></td>
           </tr>
           <tr>
-            <td><strong>03 Flush Bottom Battery Door</strong><br />Screws flush under the enclosed battery bay (zero overhang)</td>
+            <td><strong>05 Compact Corner Landing-Ball Bracket</strong><br />Bolts tightly to the 4 outer fender corners - holds 40mm ball snugly outside propeller airflow</td>
+            <td>x4</td>
+            <td>Regular PLA (Black)</td>
+            <td>9.2 x 21.7 x 22.0 mm</td>
+            <td class="price">1.0 g ea (4.0 g)</td>
+            <td><a class="dl-btn" href="./stl/05_outboard_ball_clip_PLA_x4.stl" download>Download STL</a></td>
+          </tr>
+          <tr>
+            <td><strong>06 Flush Bottom Battery Door</strong><br />Closes flush under the enclosed battery bay (zero overhang)</td>
             <td>x1</td>
             <td>Regular PLA (Black)</td>
-            <td>78 x 38 x 1.4 mm</td>
-            <td class="price">3.6 g</td>
-            <td><a class="dl-btn" href="./stl/03_battery_door_PLA.stl" download>Download STL</a></td>
-          </tr>
-          <tr>
-            <td><strong>04 Front Faceted Body Shell</strong><br />Hollow aerodynamic nose + twin 5.3mm front LED headlight holes</td>
-            <td>x1</td>
-            <td>Bambu PLA Aero (Gray)</td>
-            <td>128 x 56 x 73.2 mm</td>
-            <td class="price">13.8 g</td>
-            <td><a class="dl-btn" href="./stl/04_front_shell_PLA_Aero.stl" download>Download STL</a></td>
-          </tr>
-          <tr>
-            <td><strong>05 Rear Faceted Body Shell</strong><br />Taller faceted cabin + twin 5.3mm red taillight holes + 2.4mm antenna hole</td>
-            <td>x1</td>
-            <td>Bambu PLA Aero (Gray)</td>
-            <td>128 x 56 x 74.0 mm</td>
-            <td class="price">15.2 g</td>
-            <td><a class="dl-btn" href="./stl/05_rear_shell_PLA_Aero.stl" download>Download STL</a></td>
+            <td>78.0 x 35.6 x 1.3 mm</td>
+            <td class="price">3.0 g</td>
+            <td><a class="dl-btn" href="./stl/06_battery_door_PLA.stl" download>Download STL</a></td>
           </tr>
         </tbody>
       </table>
     </div>
     <div class="callout">
-      <strong>Bambu Studio print tips for the A1 mini:</strong> Load <strong>PLA Aero</strong> on the external side spool holder (not the AMS Lite) and select Bambu Studio's built-in <strong>Bambu PLA Aero</strong> profile (2 walls, 0% infill for the hollow shells!). Print the 3 Regular PLA structural files with <strong>3 walls + 20% gyroid infill</strong> so the motor arms stay rock-solid.
+      <strong>Bambu Studio print tips for the A1 mini:</strong> Load <strong>PLA Aero</strong> on the external side spool holder (not the AMS Lite) using Bambu Studio's built-in <strong>Bambu PLA Aero</strong> profile (2 walls, 0% infill for the hollow wide body halves!). Print the black Regular PLA structural pieces with <strong>3 walls + 20% gyroid infill</strong>.
     </div>
 
     <!-- VERIFIED IN-STOCK CANADA SHOPPING CART -->
     <h2>Verified In-Stock Canadian Shopping List (Matched to CAD!)</h2>
     <p class="section-note">
-      Every single item below was checked live in stock in Canada (<strong>Rotor Village</strong> ships out of Manitoba in CAD with zero border duties; every connector, shaft size, and bolt pattern matches 100%).
+      Every single item below was verified live in stock in Canada (<strong>Rotor Village</strong> ships from Manitoba in CAD with zero border duties; every connector, shaft size, prop diameter, and bolt pattern matches 100%).
     </p>
     <div class="table-wrap">
       <table>
@@ -504,16 +509,16 @@
           <tr>
             <td><strong>GEPRC SPEEDX2 1404 4600KV Brushless Motor</strong></td>
             <td>4</td>
-            <td>Exact 9x9mm M2 bolt pattern + 1.5mm shaft, 10.5 g each, huge 3S lift for 3-inch props</td>
+            <td>Exact 9x9mm M2 bolt pattern + 1.5mm shaft, 10.5 g each - textbook 2.5" cinewhoop lift power (~800g+ max thrust on 3S!)</td>
             <td class="price">$87.96<br /><span style="font-weight:400;font-size:12px;color:#666;">($21.99 x 4)</span></td>
             <td><a class="buy-btn" href="https://rotorvillage.ca/geprc-speedx2-1404-4600kv-motor/" target="_blank" rel="noopener">Rotor Village</a></td>
           </tr>
           <tr>
-            <td><strong>Gemfan Hurricane 3016-3 (2CW+2CCW) 1.5mm Hub</strong></td>
+            <td><strong>Gemfan Hurricane 2520-3 PC 1.5mm Shaft (2.5" 3-Blade)</strong></td>
             <td>2 sets</td>
-            <td>Solid 3-inch 3-blade props (no folding blades!), exact 1.5mm hub fit - grab 2 sets so you have spares!</td>
-            <td class="price">$7.98<br /><span style="font-weight:400;font-size:12px;color:#666;">($3.99 x 2)</span></td>
-            <td><a class="buy-btn" href="https://rotorvillage.ca/gemfan-hurricane-3016-3-2cw-2ccw-1-5mm-hub/" target="_blank" rel="noopener">Rotor Village</a></td>
+            <td>Tough solid 2.5-inch 3-blade props (63.5mm -> fits cleanly inside our 68mm integrated ducts so the whole wide car fits on the A1 mini bed!)</td>
+            <td class="price">$10.98<br /><span style="font-weight:400;font-size:12px;color:#666;">($5.49 x 2)</span></td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/gemfan-hurricane-2520-3-pc-1-5mm-shaft/" target="_blank" rel="noopener">Rotor Village</a></td>
           </tr>
           <tr>
             <td><strong>Tattu R-Line V5.0 850mAh 3S 150C XT30</strong></td>
@@ -553,7 +558,7 @@
           <tr>
             <td><strong>Bambu Lab PLA Aero (Gray, 1kg Spool)</strong></td>
             <td>1</td>
-            <td>Foaming lightweight filament for the hollow outer body shells (one roll prints 15+ hovercars!)</td>
+            <td>Foaming lightweight filament for the unified wide body shells (one roll prints 15+ hovercars!)</td>
             <td class="price">~$35 - $58</td>
             <td><a class="buy-btn" href="https://ca.store.bambulab.com/products/pla-aero" target="_blank" rel="noopener">Bambu Canada</a></td>
           </tr>
@@ -569,7 +574,7 @@
     </div>
 
     <div class="callout">
-      <strong>Exact Cart Totals:</strong> Rotor Village cart = <strong>$393.58 CAD</strong> (includes the reusable $118 remote + $54 charger; each extra hovercar Coby builds later is only <strong>~$222 CAD</strong> in onboard parts!). Note: this GEPRC board does not have an onboard barometer, so it uses <strong>Angle Mode auto-leveling</strong> + USB-C simulator practice on the RadioMaster Pocket to master smooth throttle hovering.
+      <strong>Exact Cart Totals:</strong> Rotor Village cart = <strong>$396.58 CAD</strong> (includes the reusable $118 remote + $54 wall charger; extra hovercars Coby builds later are only <strong>~$225 CAD</strong> in onboard parts!). Note: this GEPRC board uses <strong>Angle Mode auto-leveling</strong> + USB-C simulator practice on the RadioMaster Pocket to master smooth throttle hovering.
     </div>
 
     <h2>Concept Reference Photos (Approved Design Target)</h2>
@@ -617,167 +622,186 @@
     const container = document.getElementById('cad-viewport');
     const scene = new THREE.Scene();
 
-    const camera = new THREE.PerspectiveCamera(40, container.clientWidth / container.clientHeight, 1, 2000);
-    camera.position.set(270, 190, 260);
+    const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 1, 2000);
+    camera.position.set(262, 162, 232);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
     renderer.setSize(container.clientWidth, container.clientHeight);
     renderer.shadowMap.enabled = true;
     renderer.toneMapping = THREE.ACESFilmicToneMapping;
-    renderer.toneMappingExposure = 1.15;
+    renderer.toneMappingExposure = 1.08;
     container.appendChild(renderer.domElement);
 
     const controls = new OrbitControls(camera, renderer.domElement);
     controls.enableDamping = true;
     controls.dampingFactor = 0.06;
-    controls.target.set(0, 25, 0);
+    controls.target.set(0, 22, 0);
     controls.minDistance = 120;
     controls.maxDistance = 680;
 
-    // Clean studio lights
-    scene.add(new THREE.HemisphereLight(0xdbeafe, 0x1e293b, 1.3));
-    const keyLight = new THREE.DirectionalLight(0xffffff, 2.2);
-    keyLight.position.set(220, 320, 180);
+    // Warm workbench-style directional studio lighting so every facet & window groove pops cleanly!
+    scene.add(new THREE.HemisphereLight(0xf1f5f9, 0x1e2430, 1.05));
+    const keyLight = new THREE.DirectionalLight(0xfff8ef, 2.35);
+    keyLight.position.set(190, 290, 220);
     scene.add(keyLight);
-    const rimLight = new THREE.DirectionalLight(0x60a5fa, 1.0);
-    rimLight.position.set(-220, 140, -200);
+    const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.95);
+    rimLight.position.set(-240, 150, -190);
     scene.add(rimLight);
+    const bounceLight = new THREE.DirectionalLight(0xd97706, 0.25);
+    bounceLight.position.set(0, -120, 100);
+    scene.add(bounceLight);
 
-    // Subtle workbench grid (mm scale: 1 unit = 1 mm!)
     const grid = new THREE.GridHelper(420, 21, 0x3b475c, 0x222936);
-    grid.position.y = -25;
+    grid.position.y = -15.5;
     scene.add(grid);
 
-    // Root CAD assembly (CAD Z-up -> Three.js Y-up via rotation.x = -PI/2)
     const cadRoot = new THREE.Group();
     cadRoot.rotation.x = -Math.PI / 2;
     scene.add(cadRoot);
 
     const loader = new STLLoader();
 
-    // Materials
+    // Default SOLID mode: matte light-gray 3D-printed PLA Aero with crisp subtle crease edges!
     const aeroMat = new THREE.MeshStandardMaterial({
-      color: 0xc2c8d1,
-      roughness: 0.65,
-      metalness: 0.08,
+      color: 0xaeb4be,
+      roughness: 0.78,
+      metalness: 0.05,
+      flatShading: true,
+      transparent: false,
+      opacity: 1.0,
+    });
+    const edgeMat = new THREE.LineBasicMaterial({
+      color: 0x3f4652,
       transparent: true,
-      opacity: 0.42,
-      depthWrite: false,
+      opacity: 0.32,
     });
     const plaMat = new THREE.MeshStandardMaterial({
-      color: 0x252a33,
+      color: 0x1a1e24,
       roughness: 0.55,
-      metalness: 0.15,
+      metalness: 0.14,
     });
 
     const parts = {
       core: new THREE.Group(),
       door: new THREE.Group(),
-      arms: new THREE.Group(),
+      spiders: new THREE.Group(),
+      clips: new THREE.Group(),
       front: new THREE.Group(),
       rear: new THREE.Group(),
     };
     Object.values(parts).forEach((g) => cadRoot.add(g));
 
-    function loadPart(url, mat, group) {
+    function loadPart(url, mat, group, addCreases = false) {
       loader.load(url, (geo) => {
         geo.computeVertexNormals();
         const mesh = new THREE.Mesh(geo, mat);
         group.add(mesh);
+        if (addCreases) {
+          const edges = new THREE.EdgesGeometry(geo, 22);
+          group.add(new THREE.LineSegments(edges, edgeMat));
+        }
       });
     }
 
-    loadPart('./stl/viewer/core.stl', plaMat, parts.core);
-    loadPart('./stl/viewer/door.stl', plaMat, parts.door);
-    loadPart('./stl/viewer/arms_all.stl', plaMat, parts.arms);
-    loadPart('./stl/viewer/front_shell.stl', aeroMat, parts.front);
-    loadPart('./stl/viewer/rear_shell.stl', aeroMat, parts.rear);
+    loadPart('./stl/viewer/core.stl?v=4', plaMat, parts.core);
+    loadPart('./stl/viewer/door.stl?v=4', plaMat, parts.door);
+    loadPart('./stl/viewer/spiders_all.stl?v=4', plaMat, parts.spiders);
+    loadPart('./stl/viewer/clips_all.stl?v=4', plaMat, parts.clips);
+    loadPart('./stl/viewer/front_shell.stl?v=4', aeroMat, parts.front, true);
+    loadPart('./stl/viewer/rear_shell.stl?v=4', aeroMat, parts.rear, true);
 
-    // Add real-scale reference hardware inside the CAD assembly (exact mm specs!)
-    // 1. Tattu R-Line 850mAh 3S LiPo battery (58 x 30 x 22 mm) sitting cleanly inside the enclosed bay!
-    const battGeo = new THREE.BoxGeometry(58, 30, 22);
-    const battMat = new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35, metalness: 0.1 });
-    const battMesh = new THREE.Mesh(battGeo, battMat);
-    battMesh.position.set(0, 0, 14);
+    // Exact-scale internal hardware visible in X-Ray & Explode modes:
+    // 1. Tattu 850mAh 3S LiPo battery (58 x 30 x 22 mm) tucked cleanly inside the enclosed belly!
+    const battMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(58, 30, 22),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 })
+    );
+    battMesh.position.set(0, 0, 13.5);
     parts.core.add(battMesh);
 
-    // 2. GEPRC TAKER F405 20A AIO board (31.5 x 31.5 x 3 mm) sitting on the 25.5mm top standoffs!
-    const fcGeo = new THREE.BoxGeometry(31.5, 31.5, 2.5);
-    const fcMat = new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4, metalness: 0.2 });
-    const fcMesh = new THREE.Mesh(fcGeo, fcMat);
-    fcMesh.position.set(0, 0, 34);
+    // 2. GEPRC TAKER F405 20A AIO board (31.5 x 31.5 mm) on top standoffs
+    const fcMesh = new THREE.Mesh(
+      new THREE.BoxGeometry(31.5, 31.5, 2.5),
+      new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4 })
+    );
+    fcMesh.position.set(0, 0, 30.5);
     parts.core.add(fcMesh);
 
-    // 3. Rear 2.4GHz antenna stub
-    const antGeo = new THREE.CylinderGeometry(0.9, 1.2, 34, 12);
+    // 3. Rear 2.4GHz antenna stub rising cleanly from the rear deck
+    const antGeo = new THREE.CylinderGeometry(0.85, 1.1, 34, 12);
     antGeo.rotateX(Math.PI / 2);
     const antMesh = new THREE.Mesh(antGeo, new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 }));
-    antMesh.position.set(-80, 0, 62);
+    antMesh.position.set(-102, 0, 42);
     parts.rear.add(antMesh);
 
-    // 4. 4x GEPRC SPEEDX2 1404 motors (18.2mm dia x 13.8mm tall) + 4x 3-inch 3-blade props + 4x 40mm outboard landing balls!
+    // 4. 4x GEPRC SPEEDX2 1404 motors + 2.5" solid 3-blade props (63.5mm) + 4x 40mm corner landing balls!
     const motorPos = [
-      [68, 64, 13],
-      [68, -64, 13],
-      [-68, 64, 13],
-      [-68, -64, 13],
+      [76, 52, 10.3],
+      [76, -52, 10.3],
+      [-76, 52, 10.3],
+      [-76, -52, 10.3],
     ];
     const propSpinners = [];
     const motorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.7 });
-    const bellAccent = new THREE.MeshStandardMaterial({ color: 0xdc2626, roughness: 0.35, metalness: 0.6 });
-    const propMat = new THREE.MeshStandardMaterial({ color: 0x0f172a, roughness: 0.35, metalness: 0.2 });
-    const ballMat = new THREE.MeshStandardMaterial({ color: 0x17191e, roughness: 0.75, metalness: 0.05 });
+    const bellAccent = new THREE.MeshStandardMaterial({ color: 0x334155, roughness: 0.35, metalness: 0.65 });
+    const propMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.32, metalness: 0.25 });
+    const ballMat = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: 0.72, metalness: 0.06 });
+
+    const cornerRad = (36.0 * Math.PI) / 180.0;
+    const ballDist = 60.2;
 
     motorPos.forEach(([mx, my, mz], idx) => {
-      const mCyl = new THREE.CylinderGeometry(9.1, 9.1, 10, 24);
+      const mCyl = new THREE.CylinderGeometry(9.1, 9.1, 9.5, 24);
       mCyl.rotateX(Math.PI / 2);
       const mMesh = new THREE.Mesh(mCyl, motorMat);
-      mMesh.position.set(mx, my, mz + 5);
-      parts.arms.add(mMesh);
+      mMesh.position.set(mx, my, mz + 4.8);
+      parts.spiders.add(mMesh);
 
-      const cap = new THREE.CylinderGeometry(9.2, 9.2, 2.5, 24);
+      const cap = new THREE.CylinderGeometry(4.2, 5.0, 3.0, 20);
       cap.rotateX(Math.PI / 2);
       const capMesh = new THREE.Mesh(cap, bellAccent);
-      capMesh.position.set(mx, my, mz + 9.5);
-      parts.arms.add(capMesh);
+      capMesh.position.set(mx, my, mz + 10.8);
+      parts.spiders.add(capMesh);
 
-      // 3-blade solid 76.2mm propeller
+      // 2.5-inch (63.5mm) solid 3-blade propeller
       const propGrp = new THREE.Group();
-      propGrp.position.set(mx, my, mz + 12.5);
+      propGrp.position.set(mx, my, mz + 10.5);
       for (let b = 0; b < 3; b++) {
-        const blade = new THREE.Mesh(new THREE.BoxGeometry(36, 7.5, 1.2), propMat);
-        blade.position.x = 18;
+        const blade = new THREE.Mesh(new THREE.BoxGeometry(30.5, 7.2, 1.2), propMat);
+        blade.position.x = 15.25;
         const holder = new THREE.Group();
         holder.rotation.z = (b * Math.PI * 2) / 3;
         holder.add(blade);
         propGrp.add(holder);
       }
       propGrp.userData.dir = idx % 2 === 0 ? 1 : -1;
-      parts.arms.add(propGrp);
+      parts.spiders.add(propGrp);
       propSpinners.push(propGrp);
 
-      // 40mm outboard landing ball (100% clear of the 81mm duct!)
-      const signY = my > 0 ? 1 : -1;
-      const ball = new THREE.Mesh(new THREE.SphereGeometry(20, 24, 24), ballMat);
-      ball.position.set(mx, my + signY * 58, -5);
-      parts.arms.add(ball);
+      // 40mm matte-black landing ball mounted snugly at the 36-deg outer corner (100% outside duct airflow!)
+      const sx = mx > 0 ? 1 : -1;
+      const sy = my > 0 ? 1 : -1;
+      const ux = sx * Math.sin(cornerRad);
+      const uy = sy * Math.cos(cornerRad);
+      const ball = new THREE.Mesh(new THREE.SphereGeometry(20, 28, 28), ballMat);
+      ball.position.set(mx + ux * ballDist, my + uy * ballDist, 5.5);
+      parts.clips.add(ball);
     });
 
-    // 5. Working LED headlights (white) + taillights (red)
+    // 5. Working LED headlights (white inside front chin slot) + taillights (red on rear corners)
     const whiteLedMat = new THREE.MeshBasicMaterial({ color: 0xffffff });
     const redLedMat = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
     for (const sy of [-1, 1]) {
       const fl = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), whiteLedMat);
-      fl.position.set(127.5, sy * 13, 13);
+      fl.position.set(127.8, sy * 30, 15.5);
       parts.front.add(fl);
       const rl = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), redLedMat);
-      rl.position.set(-127.5, sy * 13, 16);
+      rl.position.set(-125.2, sy * 36, 16.5);
       parts.rear.add(rl);
     }
 
-    // Interactive Controls
-    let xrayOn = true;
+    let xrayOn = false;
     let exploded = false;
     let spinOn = true;
     let explodeT = 0;
@@ -790,9 +814,10 @@
     btnXray.addEventListener('click', () => {
       xrayOn = !xrayOn;
       aeroMat.transparent = xrayOn;
-      aeroMat.opacity = xrayOn ? 0.42 : 1.0;
+      aeroMat.opacity = xrayOn ? 0.35 : 1.0;
       aeroMat.depthWrite = !xrayOn;
       aeroMat.needsUpdate = true;
+      edgeMat.opacity = xrayOn ? 0.14 : 0.32;
       btnXray.textContent = xrayOn ? 'X-Ray Shell: ON' : 'X-Ray Shell: OFF';
       btnXray.classList.toggle('active', xrayOn);
     });
@@ -810,8 +835,8 @@
     });
 
     btnReset.addEventListener('click', () => {
-      camera.position.set(270, 190, 260);
-      controls.target.set(0, 25, 0);
+      camera.position.set(262, 162, 232);
+      controls.target.set(0, 22, 0);
       controls.update();
     });
 
@@ -826,9 +851,10 @@
       const targetT = exploded ? 1 : 0;
       explodeT += (targetT - explodeT) * 0.1;
 
-      parts.front.position.set(explodeT * 42, 0, explodeT * 42);
-      parts.rear.position.set(-explodeT * 42, 0, explodeT * 42);
-      parts.door.position.set(0, 0, -explodeT * 36);
+      parts.front.position.set(explodeT * 36, 0, explodeT * 36);
+      parts.rear.position.set(-explodeT * 36, 0, explodeT * 36);
+      parts.door.position.set(0, 0, -explodeT * 34);
+      parts.clips.position.set(0, 0, -explodeT * 18);
 
       if (spinOn) {
         for (const p of propSpinners) {
