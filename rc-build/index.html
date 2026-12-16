@@ -358,7 +358,7 @@
         <div class="kicker">Coby's Real-Life Flying Hovercar // Prototype V1 Sculpted CAD</div>
         <h1>Interactive 3D CAD, Bambu STLs &amp; Canada Cart</h1>
         <p class="subtitle">
-          Unified wide-body sculpted 3D CAD matched directly to Coby's approved Cyber-speeder concept - all 4 circular ducts blended seamlessly into the 2-piece Bambu Lab A1 mini body shell at <strong>231.8 g total flying weight</strong> (18.2 g under Canada's 250 g limit).
+          Unified wide-body sculpted 3D CAD matched directly to Coby's approved Cyber-speeder concept - all 4 circular ducts blended seamlessly into the 2-piece Bambu Lab A1 mini body shell at <strong>237.2 g total flying weight</strong> (12.8 g under Canada's 250 g limit).
         </p>
       </div>
       <div class="nav-links">
@@ -393,11 +393,11 @@
     <div class="spec-grid">
       <div class="spec-item">
         <strong>Exact Flying Weight (AUW)</strong>
-        231.8 g <span class="pill-green">Under 250g Canada Limit</span>
+        237.2 g <span class="pill-green">Under 250g Canada Limit</span>
       </div>
       <div class="spec-item">
         <strong>Assembled Size (A1 mini fit!)</strong>
-        260 mm long x 178.4 mm wide body (fits 180mm A1 mini bed in 2 clean halves!) x 62 mm tall
+        304 mm long x 178.4 mm wide body (fits 180mm A1 mini bed in 2 clean halves!) x 56 mm tall
       </div>
       <div class="spec-item">
         <strong>Internal Battery Bay</strong>
@@ -431,24 +431,24 @@
             <td><strong>01 Unified Wide Front Body + 2 Integrated Ducts</strong><br />Wide beveled stealth nose, flat hood, raked cabin with molded window lines, 2 built-in 66.8mm ducts, twin 5.3mm LED headlight holes</td>
             <td>x1</td>
             <td>Bambu PLA Aero (Gray)</td>
-            <td>61.7 x 178.4 x 130.0 mm</td>
-            <td class="price">28.8 g</td>
+            <td>56.0 x 178.4 x 154.0 mm</td>
+            <td class="price">31.6 g</td>
             <td><a class="dl-btn" href="./stl/01_front_wide_body_PLA_Aero.stl" download>Download STL</a></td>
           </tr>
           <tr>
             <td><strong>02 Unified Wide Rear Body + 2 Integrated Ducts</strong><br />Faceted cabin + rear quarter window grooves, fastback spine, 2 built-in 66.8mm ducts, twin red LED holes + antenna hole</td>
             <td>x1</td>
             <td>Bambu PLA Aero (Gray)</td>
-            <td>62.0 x 178.4 x 126.0 mm</td>
-            <td class="price">26.3 g</td>
+            <td>56.0 x 178.4 x 150.0 mm</td>
+            <td class="price">29.0 g</td>
             <td><a class="dl-btn" href="./stl/02_rear_wide_body_PLA_Aero.stl" download>Download STL</a></td>
           </tr>
           <tr>
             <td><strong>03 Inner Chassis Spine</strong><br />Enclosed bottom 850mAh battery bay + 25.5mm M2 GEPRC AIO standoffs</td>
             <td>x1</td>
             <td>Regular PLA (Black)</td>
-            <td>124.0 x 34.0 x 29.0 mm</td>
-            <td class="price">14.2 g</td>
+            <td>124.0 x 34.0 x 28.5 mm</td>
+            <td class="price">14.1 g</td>
             <td><a class="dl-btn" href="./stl/03_inner_chassis_spine_PLA.stl" download>Download STL</a></td>
           </tr>
           <tr>
@@ -623,7 +623,7 @@
     const scene = new THREE.Scene();
 
     const camera = new THREE.PerspectiveCamera(36, container.clientWidth / container.clientHeight, 1, 2000);
-    camera.position.set(262, 162, 232);
+    camera.position.set(295, 165, -265);
 
     const renderer = new THREE.WebGLRenderer({ antialias: true, alpha: true });
     renderer.setPixelRatio(Math.min(window.devicePixelRatio || 1, 2));
@@ -643,10 +643,10 @@
     // Warm workbench-style directional studio lighting so every facet & window groove pops cleanly!
     scene.add(new THREE.HemisphereLight(0xf1f5f9, 0x1e2430, 1.05));
     const keyLight = new THREE.DirectionalLight(0xfff8ef, 2.35);
-    keyLight.position.set(190, 290, 220);
+    keyLight.position.set(190, 290, -220);
     scene.add(keyLight);
     const rimLight = new THREE.DirectionalLight(0x93c5fd, 0.95);
-    rimLight.position.set(-240, 150, -190);
+    rimLight.position.set(-240, 150, 190);
     scene.add(rimLight);
     const bounceLight = new THREE.DirectionalLight(0xd97706, 0.25);
     bounceLight.position.set(0, -120, 100);
@@ -698,18 +698,18 @@
         const mesh = new THREE.Mesh(geo, mat);
         group.add(mesh);
         if (addCreases) {
-          const edges = new THREE.EdgesGeometry(geo, 22);
+          const edges = new THREE.EdgesGeometry(geo, 30);
           group.add(new THREE.LineSegments(edges, edgeMat));
         }
       });
     }
 
-    loadPart('./stl/viewer/core.stl?v=4', plaMat, parts.core);
-    loadPart('./stl/viewer/door.stl?v=4', plaMat, parts.door);
-    loadPart('./stl/viewer/spiders_all.stl?v=4', plaMat, parts.spiders);
-    loadPart('./stl/viewer/clips_all.stl?v=4', plaMat, parts.clips);
-    loadPart('./stl/viewer/front_shell.stl?v=4', aeroMat, parts.front, true);
-    loadPart('./stl/viewer/rear_shell.stl?v=4', aeroMat, parts.rear, true);
+    loadPart('./stl/viewer/core.stl?v=6', plaMat, parts.core);
+    loadPart('./stl/viewer/door.stl?v=6', plaMat, parts.door);
+    loadPart('./stl/viewer/spiders_all.stl?v=6', plaMat, parts.spiders);
+    loadPart('./stl/viewer/clips_all.stl?v=6', plaMat, parts.clips);
+    loadPart('./stl/viewer/front_shell.stl?v=6', aeroMat, parts.front, true);
+    loadPart('./stl/viewer/rear_shell.stl?v=6', aeroMat, parts.rear, true);
 
     // Exact-scale internal hardware visible in X-Ray & Explode modes:
     // 1. Tattu 850mAh 3S LiPo battery (58 x 30 x 22 mm) tucked cleanly inside the enclosed belly!
@@ -732,15 +732,15 @@
     const antGeo = new THREE.CylinderGeometry(0.85, 1.1, 34, 12);
     antGeo.rotateX(Math.PI / 2);
     const antMesh = new THREE.Mesh(antGeo, new THREE.MeshStandardMaterial({ color: 0x111111, roughness: 0.4 }));
-    antMesh.position.set(-102, 0, 42);
+    antMesh.position.set(-124, 0, 42);
     parts.rear.add(antMesh);
 
     // 4. 4x GEPRC SPEEDX2 1404 motors + 2.5" solid 3-blade props (63.5mm) + 4x 40mm corner landing balls!
     const motorPos = [
-      [76, 52, 10.3],
-      [76, -52, 10.3],
-      [-76, 52, 10.3],
-      [-76, -52, 10.3],
+      [96, 52, 10.5],
+      [96, -52, 10.5],
+      [-96, 52, 10.5],
+      [-96, -52, 10.5],
     ];
     const propSpinners = [];
     const motorMat = new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.3, metalness: 0.7 });
@@ -748,8 +748,8 @@
     const propMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.32, metalness: 0.25 });
     const ballMat = new THREE.MeshStandardMaterial({ color: 0x16181d, roughness: 0.72, metalness: 0.06 });
 
-    const cornerRad = (36.0 * Math.PI) / 180.0;
-    const ballDist = 60.2;
+    const cornerRad = (40.0 * Math.PI) / 180.0;
+    const ballDist = 60.0;
 
     motorPos.forEach(([mx, my, mz], idx) => {
       const mCyl = new THREE.CylinderGeometry(9.1, 9.1, 9.5, 24);
@@ -779,7 +779,7 @@
       parts.spiders.add(propGrp);
       propSpinners.push(propGrp);
 
-      // 40mm matte-black landing ball mounted snugly at the 36-deg outer corner (100% outside duct airflow!)
+      // 40mm matte-black landing ball mounted snugly at the 40-deg outer corner (100% outside duct airflow!)
       const sx = mx > 0 ? 1 : -1;
       const sy = my > 0 ? 1 : -1;
       const ux = sx * Math.sin(cornerRad);
@@ -794,10 +794,10 @@
     const redLedMat = new THREE.MeshBasicMaterial({ color: 0xff2b2b });
     for (const sy of [-1, 1]) {
       const fl = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), whiteLedMat);
-      fl.position.set(127.8, sy * 30, 15.5);
+      fl.position.set(151.8, sy * 33, 16.0);
       parts.front.add(fl);
       const rl = new THREE.Mesh(new THREE.SphereGeometry(2.6, 16, 16), redLedMat);
-      rl.position.set(-125.2, sy * 36, 16.5);
+      rl.position.set(-149.2, sy * 36, 16.5);
       parts.rear.add(rl);
     }
 
@@ -835,7 +835,7 @@
     });
 
     btnReset.addEventListener('click', () => {
-      camera.position.set(262, 162, 232);
+      camera.position.set(295, 165, -265);
       controls.target.set(0, 22, 0);
       controls.update();
     });
