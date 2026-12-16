@@ -270,6 +270,61 @@
     }
     .dl-btn:hover { opacity: 0.9; }
 
+    .wire-card {
+      background: var(--paper);
+      border: 1px solid var(--border);
+      border-radius: 16px;
+      overflow: hidden;
+      box-shadow: 0 4px 18px rgba(0, 0, 0, 0.05);
+      margin-bottom: 18px;
+    }
+    .wire-card-head {
+      padding: 14px 20px;
+      border-bottom: 1px solid var(--border);
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .wire-svg-wrap {
+      padding: 16px;
+      background: #0f141d;
+      overflow-x: auto;
+    }
+    .wire-svg-wrap svg {
+      width: 100%;
+      height: auto;
+      display: block;
+      min-width: 680px;
+    }
+    .badge-plug {
+      display: inline-block;
+      background: #dcfce7;
+      color: #166534;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .badge-solder {
+      display: inline-block;
+      background: #fef3c7;
+      color: #92400e;
+      font-weight: 700;
+      font-size: 11.5px;
+      padding: 2px 8px;
+      border-radius: 999px;
+      white-space: nowrap;
+    }
+    .ctrl-btn.accent {
+      background: var(--accent);
+      color: #fff;
+      border-color: var(--accent);
+    }
+    .ctrl-btn.accent:hover { opacity: 0.92; }
+
     .callout {
       margin-top: 16px;
       background: var(--paper);
@@ -355,13 +410,14 @@
   <div class="wrap">
     <header>
       <div>
-        <div class="kicker">Coby's Real-Life Flying Hovercar // Prototype V1 Sculpted CAD</div>
-        <h1>Interactive 3D CAD, Bambu STLs &amp; Canada Cart</h1>
+        <div class="kicker">Coby's Real-Life Flying Hovercar // Prototype V1 Sculpted CAD (v7)</div>
+        <h1>Interactive 3D CAD, Wiring Map, Bambu STLs &amp; Canada Cart</h1>
         <p class="subtitle">
-          Coby's 6-propeller aerodynamic Cyber-speeder (4 vertical lift props + 1 front brake/reverse thruster + 1 rear turbo thruster + 100% sealed armored bottom cover) - prints cleanly in 2 halves on Bambu Lab A1 mini at <strong>242.7 g total flying weight</strong> (under Canada's 250 g limit).
+          Coby's 6-propeller aerodynamic Cyber-speeder upgraded with a <strong>bigger 1100mAh 3S battery (+69% more flight capacity)</strong>, internal cable-routing tunnels, and a full interactive 3D + top-down wiring map - prints cleanly in 2 halves on Bambu Lab A1 mini at <strong>247.5 g total flying weight</strong> (still under Canada's 250 g limit).
         </p>
       </div>
       <div class="nav-links">
+        <a class="nav-link" href="#wiring-map">Wiring Diagram</a>
         <a class="nav-link" href="../sketch-v3/">V3 Sketches</a>
         <a class="nav-link" href="../">V2 3D Simulator</a>
       </div>
@@ -370,43 +426,293 @@
     <!-- INTERACTIVE 3D CAD VIEWER -->
     <section class="cad-card">
       <div class="cad-head">
-        <h2 class="cad-title" style="margin:0;">Live 360&deg; Printable 3D CAD Model (Wide Sculpted Body)</h2>
+        <h2 class="cad-title" style="margin:0;">Live 360&deg; Printable 3D CAD Model + Full 3D Wiring</h2>
         <div class="cad-controls">
+          <button class="ctrl-btn accent" id="btn-wiring-view" type="button">Wiring X-Ray View</button>
           <button class="ctrl-btn" id="btn-xray" type="button">X-Ray Shell: OFF</button>
+          <button class="ctrl-btn active" id="btn-wires" type="button">3D Wires: ON</button>
           <button class="ctrl-btn" id="btn-explode" type="button">Explode Parts</button>
           <button class="ctrl-btn active" id="btn-spin" type="button">Spin Props: ON</button>
           <button class="ctrl-btn" id="btn-reset" type="button">Reset View</button>
         </div>
       </div>
       <div id="cad-viewport">
-        <div class="cad-hud">Drag to spin 360&deg; &middot; Scroll/pinch to zoom &middot; Click X-Ray to peek inside at the 3S battery &amp; flight board</div>
+        <div class="cad-hud">Drag to spin 360&deg; &middot; Scroll/pinch to zoom &middot; Tap <strong>Wiring X-Ray View</strong> to see the bigger 1100mAh battery &amp; every wire inside</div>
       </div>
       <div class="cad-legend">
-        <span><span class="dot" style="background:#b9c0ca;"></span>Unified Wide PLA Aero Body + 4 Integrated Ducts (2 halves)</span>
-        <span><span class="dot" style="background:#262b33;"></span>Regular PLA Inner Spine, Motor Spiders &amp; Ball Clips</span>
-        <span><span class="dot" style="background:#f59e0b;"></span>Tattu 850mAh 3S Battery (58x30x22mm inside!)</span>
-        <span><span class="dot" style="background:#16a34a;"></span>GEPRC 20A AIO Flight Board (25.5mm mount)</span>
-        <span><span class="dot" style="background:#111111;"></span>4x 40mm Outboard Landing Balls</span>
+        <span><span class="dot" style="background:#b9c0ca;"></span>PLA Aero Body (2 halves)</span>
+        <span><span class="dot" style="background:#f59e0b;"></span>Bigger GNB 1100mAh 3S Battery + Yellow XT30 Plug</span>
+        <span><span class="dot" style="background:#16a34a;"></span>GEPRC 20A AIO Flight Board</span>
+        <span><span class="dot" style="background:#6366f1;"></span>2x OddityRC 20A Nano ESCs (Front &amp; Rear Thrusters)</span>
+        <span><span class="dot" style="background:#ef4444;"></span>Battery Power (+ / -)</span>
+        <span><span class="dot" style="background:#38bdf8;"></span>4x Lift Motor 3-Wire Bundles</span>
+        <span><span class="dot" style="background:#fb923c;"></span>Thruster Signals (S5/S6)</span>
+        <span><span class="dot" style="background:#fde047;"></span>5V LEDs &amp; Antenna Coax</span>
       </div>
     </section>
 
     <div class="spec-grid">
       <div class="spec-item">
         <strong>Exact Flying Weight (AUW)</strong>
-        242.7 g <span class="pill-green">Under 250g Canada Limit</span>
+        247.5 g <span class="pill-green">Under 250g Canada Limit</span>
+      </div>
+      <div class="spec-item">
+        <strong>Upgraded Bigger Battery (v7)</strong>
+        GNB 1100mAh 3S HV (65x27x25 mm, 73 g) - +69% more flight energy; expanded 78x33x27.5 mm bay also fits 850mAh &amp; 650mAh packs
       </div>
       <div class="spec-item">
         <strong>Assembled Size (A1 mini fit!)</strong>
-        320 mm long x 178.4 mm wide aero body (fits 180mm A1 mini bed in 2 halves!) x 55 mm tall
+        320 mm long x 178.4 mm wide aero body (fits 180 mm A1 mini bed in 2 halves!) x 55 mm tall
       </div>
       <div class="spec-item">
-        <strong>Armored Sealed Belly</strong>
-        100% closed underside armor + solid 1.5 mm flush skid-plate battery cover (rough-landing proof!)
+        <strong>6 Real Propellers + Wire Channels</strong>
+        4x 2.5" lift props + front/rear 40 mm jet thrusters, with built-in hull &amp; spine wire-routing passages
       </div>
-      <div class="spec-item">
-        <strong>6 Real Propellers (4 Lift + 2 Thrusters)</strong>
-        4x 2.5" lift props in 66.2 mm ducts + 1 front 40 mm retro-thruster + 1 rear 40 mm turbo thruster
+    </div>
+
+    <!-- FULL WIRING & CONNECTION GUIDE -->
+    <h2 id="wiring-map">Where Every Wire Goes &amp; How It Connects</h2>
+    <p class="section-note">
+      Every wire stays safely tucked inside the hollow shell and center spine (nothing hangs under the car). Tap <strong>Wiring X-Ray View</strong> in the 3D model above to spin around and trace each wire in 3D, or follow the top-down map below when building!
+    </p>
+
+    <div class="wire-card">
+      <div class="wire-card-head">
+        <strong style="font-size:15.5px;">Top-Down Wiring &amp; Connection Map (Nose on Right &rarr;)</strong>
+        <span style="font-size:12.5px;color:var(--muted);">Standard Betaflight Quad-X Lift Layout (M1-M4) + Front/Rear Thruster ESCs (M5/M6)</span>
       </div>
+      <div class="wire-svg-wrap">
+        <svg viewBox="0 0 1000 540" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Top-down wiring diagram for Coby's 6-propeller hovercar">
+          <defs>
+            <marker id="arr-red" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#ef4444" />
+            </marker>
+            <marker id="arr-org" viewBox="0 0 10 10" refX="7" refY="5" markerWidth="6" markerHeight="6" orient="auto-start-reverse">
+              <path d="M 0 1 L 10 5 L 0 9 z" fill="#fb923c" />
+            </marker>
+          </defs>
+
+          <!-- Background subtle grid -->
+          <rect x="0" y="0" width="1000" height="540" fill="#0f141d" />
+          <g stroke="#1b2434" stroke-width="1">
+            <line x1="0" y1="270" x2="1000" y2="270" stroke-dasharray="6 6" />
+            <line x1="500" y1="0" x2="500" y2="540" stroke-dasharray="6 6" />
+          </g>
+
+          <!-- Direction Labels -->
+          <text x="86" y="34" fill="#94a3b8" font-size="13" font-weight="700" font-family="system-ui, sans-serif">&larr; REAR (TAIL / TURBO)</text>
+          <text x="745" y="34" fill="#94a3b8" font-size="13" font-weight="700" font-family="system-ui, sans-serif">FRONT (NOSE / BRAKE) &rarr;</text>
+          <text x="410" y="34" fill="#64748b" font-size="12" font-weight="600" font-family="system-ui, sans-serif">LEFT SIDE (TOP OF DIAGRAM)</text>
+          <text x="405" y="524" fill="#64748b" font-size="12" font-weight="600" font-family="system-ui, sans-serif">RIGHT SIDE (BOTTOM OF DIAGRAM)</text>
+
+          <!-- Car Hull Silhouette Outline -->
+          <path d="M 110 210 L 145 110 C 175 65 280 60 320 115 L 365 155 L 635 155 L 680 115 C 720 60 825 65 860 115 L 915 210 L 925 270 L 915 330 L 860 425 C 825 475 720 480 680 425 L 635 385 L 365 385 L 320 425 C 280 480 175 475 145 430 L 110 330 L 100 270 Z"
+                fill="#182131" stroke="#3b4963" stroke-width="2.5" />
+
+          <!-- Center Spine Outline (Expanded 1100mAh Bay) -->
+          <rect x="372" y="198" width="256" height="144" rx="12" fill="#131a26" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="500" y="213" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">INNER SPINE BAY (BIGGER 1100mAh BATTERY BELOW + AIO FLIGHT BOARD ON TOP)</text>
+
+          <!-- 4 LIFT DUCTS & MOTORS -->
+          <!-- M3 Back-Left (top-left) -->
+          <circle cx="245" cy="140" r="56" fill="#101723" stroke="#64748b" stroke-width="3" />
+          <circle cx="245" cy="140" r="22" fill="#1f2937" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="245" y="137" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="system-ui, sans-serif">M3</text>
+          <text x="245" y="150" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">CCW &#x21BA;</text>
+          <text x="245" y="75" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">Back-Left Lift Motor (1404)</text>
+
+          <!-- M4 Front-Left (top-right) -->
+          <circle cx="755" cy="140" r="56" fill="#101723" stroke="#64748b" stroke-width="3" />
+          <circle cx="755" cy="140" r="22" fill="#1f2937" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="755" y="137" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="system-ui, sans-serif">M4</text>
+          <text x="755" y="150" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">CW &#x21BB;</text>
+          <text x="755" y="75" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">Front-Left Lift Motor (1404)</text>
+
+          <!-- M1 Back-Right (bottom-left) -->
+          <circle cx="245" cy="400" r="56" fill="#101723" stroke="#64748b" stroke-width="3" />
+          <circle cx="245" cy="400" r="22" fill="#1f2937" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="245" y="397" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="system-ui, sans-serif">M1</text>
+          <text x="245" y="410" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">CW &#x21BB;</text>
+          <text x="245" y="476" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">Back-Right Lift Motor (1404)</text>
+
+          <!-- M2 Front-Right (bottom-right) -->
+          <circle cx="755" cy="400" r="56" fill="#101723" stroke="#64748b" stroke-width="3" />
+          <circle cx="755" cy="400" r="22" fill="#1f2937" stroke="#38bdf8" stroke-width="2.5" />
+          <text x="755" y="397" text-anchor="middle" fill="#fff" font-size="12" font-weight="800" font-family="system-ui, sans-serif">M2</text>
+          <text x="755" y="410" text-anchor="middle" fill="#38bdf8" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">CCW &#x21BA;</text>
+          <text x="755" y="476" text-anchor="middle" fill="#cbd5e1" font-size="11.5" font-weight="700" font-family="system-ui, sans-serif">Front-Right Lift Motor (1404)</text>
+
+          <!-- REAR & FRONT HORIZONTAL THRUSTERS -->
+          <rect x="64" y="232" width="66" height="76" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2.5" />
+          <text x="97" y="264" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">REAR</text>
+          <text x="97" y="279" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="700" font-family="system-ui, sans-serif">TURBO</text>
+          <text x="97" y="293" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="system-ui, sans-serif">1303.5</text>
+
+          <rect x="870" y="232" width="66" height="76" rx="10" fill="#1e293b" stroke="#fb923c" stroke-width="2.5" />
+          <text x="903" y="264" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">FRONT</text>
+          <text x="903" y="279" text-anchor="middle" fill="#fdba74" font-size="10" font-weight="700" font-family="system-ui, sans-serif">BRAKE</text>
+          <text x="903" y="293" text-anchor="middle" fill="#94a3b8" font-size="9" font-family="system-ui, sans-serif">1303.5</text>
+
+          <!-- REAR & FRONT ODDITYRC 20A NANO ESC BOARDS -->
+          <rect x="208" y="237" width="102" height="66" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2" />
+          <text x="259" y="263" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Rear Nano ESC</text>
+          <text x="259" y="278" text-anchor="middle" fill="#c7d2fe" font-size="9.5" font-family="system-ui, sans-serif">OddityRC 20A</text>
+          <text x="259" y="292" text-anchor="middle" fill="#a5b4fc" font-size="9" font-family="system-ui, sans-serif">BAT+/- | S6 | 3-ph</text>
+
+          <rect x="690" y="237" width="102" height="66" rx="8" fill="#312e81" stroke="#818cf8" stroke-width="2" />
+          <text x="741" y="263" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">Front Nano ESC</text>
+          <text x="741" y="278" text-anchor="middle" fill="#c7d2fe" font-size="9.5" font-family="system-ui, sans-serif">OddityRC 20A</text>
+          <text x="741" y="292" text-anchor="middle" fill="#a5b4fc" font-size="9" font-family="system-ui, sans-serif">BAT+/- | S5 | 3-ph</text>
+
+          <!-- BIGGER BATTERY (under AIO, shown offset slightly left/bottom in schematic for clarity) -->
+          <rect x="386" y="276" width="118" height="54" rx="7" fill="#d97706" stroke="#fde047" stroke-width="2" />
+          <text x="445" y="298" text-anchor="middle" fill="#111827" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">GNB 1100mAh 3S</text>
+          <text x="445" y="313" text-anchor="middle" fill="#111827" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">65x27x25mm (73g)</text>
+          <text x="445" y="325" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Under AIO inside armored bay</text>
+
+          <!-- XT30 PLUG -->
+          <rect x="332" y="286" width="38" height="24" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
+          <text x="351" y="302" text-anchor="middle" fill="#111827" font-size="10" font-weight="900" font-family="system-ui, sans-serif">XT30</text>
+
+          <!-- GEPRC TAKER F405 20A AIO FLIGHT BOARD -->
+          <rect x="518" y="220" width="98" height="100" rx="8" fill="#15803d" stroke="#4ade80" stroke-width="2.5" />
+          <text x="567" y="246" text-anchor="middle" fill="#fff" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">GEPRC AIO</text>
+          <text x="567" y="261" text-anchor="middle" fill="#dcfce7" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">F405 20A + ELRS</text>
+          <text x="567" y="276" text-anchor="middle" fill="#bbf7d0" font-size="8.5" font-family="system-ui, sans-serif">M1-M4 | BAT+/-</text>
+          <text x="567" y="289" text-anchor="middle" fill="#bbf7d0" font-size="8.5" font-family="system-ui, sans-serif">5V/GND | T3/R3</text>
+          <!-- Capacitor dot on BAT pads -->
+          <circle cx="523" cy="272" r="8" fill="#111827" stroke="#facc15" stroke-width="1.8" />
+          <text x="523" y="275" text-anchor="middle" fill="#fde047" font-size="8" font-weight="800" font-family="system-ui, sans-serif">C</text>
+
+          <!-- LED HEADLIGHTS & TAILLIGHTS -->
+          <circle cx="888" cy="172" r="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="2.5" />
+          <circle cx="888" cy="368" r="8" fill="#f8fafc" stroke="#93c5fd" stroke-width="2.5" />
+          <text x="944" y="176" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700" font-family="system-ui, sans-serif">White LED</text>
+          <text x="944" y="372" text-anchor="middle" fill="#e2e8f0" font-size="10" font-weight="700" font-family="system-ui, sans-serif">White LED</text>
+
+          <circle cx="116" cy="172" r="8" fill="#ef4444" stroke="#fca5a5" stroke-width="2.5" />
+          <circle cx="116" cy="368" r="8" fill="#ef4444" stroke="#fca5a5" stroke-width="2.5" />
+          <text x="64" y="176" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Red LED</text>
+          <text x="64" y="372" text-anchor="middle" fill="#fca5a5" font-size="10" font-weight="700" font-family="system-ui, sans-serif">Red LED</text>
+
+          <!-- ELRS ANTENNA -->
+          <circle cx="164" cy="212" r="7" fill="#cbd5e1" stroke="#fff" stroke-width="1.5" />
+          <text x="164" y="198" text-anchor="middle" fill="#e2e8f0" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">2.4GHz Ant</text>
+
+          <!-- ========== WIRES ========== -->
+          <!-- 1. BATTERY -> XT30 -> AIO BAT+/BAT- (Thick Red & Black) -->
+          <path d="M 386 293 L 370 293" stroke="#ef4444" stroke-width="4.5" fill="none" />
+          <path d="M 386 302 L 370 302" stroke="#111827" stroke-width="4.5" fill="none" />
+          <path d="M 332 293 C 316 293, 316 254, 385 254 L 518 265" stroke="#ef4444" stroke-width="4" fill="none" />
+          <path d="M 332 302 C 322 302, 322 262, 385 262 L 518 273" stroke="#334155" stroke-width="3.5" fill="none" />
+
+          <!-- 2. AIO BAT+/BAT- -> REAR & FRONT NANO ESC POWER TAPS -->
+          <path d="M 518 267 L 310 256" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arr-red)" />
+          <path d="M 518 274 L 310 264" stroke="#475569" stroke-width="2.5" fill="none" />
+          <path d="M 616 260 L 690 256" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arr-red)" />
+          <path d="M 616 268 L 690 264" stroke="#475569" stroke-width="2.5" fill="none" />
+
+          <!-- 3. THRUSTER SIGNAL WIRES (Orange S5 Front, Purple S6 Rear) -->
+          <path d="M 616 282 L 690 282" stroke="#fb923c" stroke-width="2.6" stroke-dasharray="6 3" fill="none" marker-end="url(#arr-org)" />
+          <text x="653" y="297" text-anchor="middle" fill="#fdba74" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">Signal S5</text>
+
+          <path d="M 518 242 C 445 242, 390 242, 310 282" stroke="#c084fc" stroke-width="2.6" stroke-dasharray="6 3" fill="none" />
+          <text x="358" y="246" text-anchor="middle" fill="#d8b4fe" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">Signal S6</text>
+
+          <!-- 4. NANO ESC -> THRUSTER MOTORS (3-Wire Bundles) -->
+          <g stroke-width="2.2" fill="none">
+            <path d="M 208 261 L 130 261" stroke="#38bdf8" />
+            <path d="M 208 270 L 130 270" stroke="#facc15" />
+            <path d="M 208 279 L 130 279" stroke="#e2e8f0" />
+            <path d="M 792 261 L 870 261" stroke="#38bdf8" />
+            <path d="M 792 270 L 870 270" stroke="#facc15" />
+            <path d="M 792 279 L 870 279" stroke="#e2e8f0" />
+          </g>
+          <text x="169" y="253" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700" font-family="system-ui, sans-serif">3 motor wires</text>
+          <text x="831" y="253" text-anchor="middle" fill="#94a3b8" font-size="9" font-weight="700" font-family="system-ui, sans-serif">3 motor wires</text>
+
+          <!-- 5. 4 LIFT MOTORS -> AIO M1..M4 (3-Wire Bundles through Duct Mouseholes!) -->
+          <g stroke="#38bdf8" stroke-width="3.2" fill="none">
+            <!-- M3 Back-Left -> AIO top-left -->
+            <path d="M 264 152 C 330 180, 440 185, 526 220" />
+            <!-- M4 Front-Left -> AIO top-right -->
+            <path d="M 736 152 C 680 180, 645 190, 608 220" />
+            <!-- M1 Back-Right -> AIO bottom-left -->
+            <path d="M 264 388 C 330 360, 450 362, 526 320" />
+            <!-- M2 Front-Right -> AIO bottom-right -->
+            <path d="M 736 388 C 680 360, 645 352, 608 320" />
+          </g>
+          <text x="385" y="176" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M3 (3 wires)</text>
+          <text x="670" y="176" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M4 (3 wires)</text>
+          <text x="385" y="370" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M1 (3 wires)</text>
+          <text x="670" y="370" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M2 (3 wires)</text>
+
+          <!-- 6. 5V LED POWER WIRES (Yellow dashed) -->
+          <g stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 4" fill="none" opacity="0.88">
+            <path d="M 616 238 C 700 220, 810 210, 882 176" />
+            <path d="M 616 304 C 700 322, 810 330, 882 364" />
+            <path d="M 518 232 C 390 218, 220 210, 123 176" />
+            <path d="M 518 310 C 390 330, 220 334, 123 364" />
+          </g>
+
+          <!-- 7. ELRS 2.4GHz ANTENNA COAX (Silver) -->
+          <path d="M 518 225 C 400 202, 240 202, 171 212" stroke="#cbd5e1" stroke-width="2" fill="none" />
+        </svg>
+      </div>
+    </div>
+
+    <div class="table-wrap">
+      <table>
+        <thead>
+          <tr>
+            <th>Part / Circuit</th>
+            <th>Connects From &rarr; To</th>
+            <th>Wire Colors / Pads</th>
+            <th>How It Connects</th>
+            <th>Builder Tip</th>
+          </tr>
+        </thead>
+        <tbody>
+          <tr>
+            <td><strong>1. Main Battery Power</strong><br />(GNB 1100mAh 3S)</td>
+            <td>Battery &rarr; Yellow XT30 Plug &rarr; AIO <code>BAT+</code> / <code>BAT-</code> + 220uF Capacitor</td>
+            <td>Thick Red (<code>+</code>), Thick Black (<code>-</code>); White 4-pin balance plug stays tucked inside bay during flight</td>
+            <td><span class="badge-plug">Plug (XT30)</span><br /><span class="badge-solder" style="margin-top:4px;">Solder lead to AIO</span></td>
+            <td>Solder the included 35V 220uF capacitor right across <code>BAT+</code>/<code>BAT-</code> (striped leg goes to <code>-</code>). Always plug the battery in LAST!</td>
+          </tr>
+          <tr>
+            <td><strong>2. Four Lift Motors</strong><br />(GEPRC 1404 x4)</td>
+            <td>Each corner lift motor &rarr; through inboard duct wire hole &rarr; AIO corner pads <code>M1, M2, M3, M4</code></td>
+            <td>3 equal motor wires per corner (any order works &mdash; spin direction can be flipped in software!)</td>
+            <td><span class="badge-solder">Solder (3 pads ea)</span></td>
+            <td>Route each bundle through the built-in wire notch on the inside of its duct wall so blades can never touch a wire.</td>
+          </tr>
+          <tr>
+            <td><strong>3. Front &amp; Rear Thrusters</strong><br />(2x 1303.5 + 2x Nano ESC)</td>
+            <td>Thruster Motor &rarr; OddityRC 20A Nano ESC &rarr; Power taps to AIO <code>BAT+/BAT-</code> + Signal to <code>T3</code> (S5) &amp; <code>R3</code> (S6)</td>
+            <td>3 motor wires to ESC; Red/Black power to <code>BAT+/BAT-</code>; Orange/Purple signal wire + thin Ground to AIO</td>
+            <td><span class="badge-solder">Solder</span></td>
+            <td>Mount each 36x24mm Nano ESC flat in the front &amp; rear center corridors with double-sided foam tape. Map both to a 3-way switch on the remote (Forward / Off / Reverse Brake)!</td>
+          </tr>
+          <tr>
+            <td><strong>4. Headlights &amp; Taillights</strong><br />(2 White + 2 Red 5V LEDs)</td>
+            <td>Front &amp; rear bumper corner LEDs &rarr; AIO <code>5V</code> and <code>GND</code> pads</td>
+            <td>Thin Red (<code>+5V</code>) &amp; Black (<code>GND</code>)</td>
+            <td><span class="badge-solder">Solder to 5V/GND</span></td>
+            <td>Twist all 4 red wires together onto <code>5V</code> and all 4 black wires onto <code>GND</code> (pre-wired 5V LEDs already have built-in resistors).</td>
+          </tr>
+          <tr>
+            <td><strong>5. Radio Receiver Antenna</strong><br />(Built-in ELRS 2.4GHz)</td>
+            <td>AIO <code>U.FL</code> snap socket &rarr; rear antenna pinhole</td>
+            <td>Thin silver/black coax cable</td>
+            <td><span class="badge-plug">Snap-On Plug</span></td>
+            <td>Press the tiny gold U.FL connector straight down until it clicks, then slide the tip up through the rear antenna hole.</td>
+          </tr>
+        </tbody>
+      </table>
+    </div>
+    <div class="callout">
+      <strong>First Power-Up Safety Rule:</strong> Always test your wiring on the bench <strong>with all 6 propellers REMOVED</strong> first! Plug the included USB-C board into the AIO to check motor directions in Betaflight before snapping on the props and plugging in the 1100mAh battery.
     </div>
 
     <!-- DOWNLOADABLE BAMBU STUDIO STL FILES -->
@@ -428,36 +734,36 @@
         </thead>
         <tbody>
           <tr>
-            <td><strong>01 Aerodynamic Front Body + 2 Lift Ducts + Front Thruster Nozzle</strong><br />Swept arrow nose, centered 43mm front retro-thruster shroud + built-in 9x9mm motor mount, 2 built-in 66.2mm lift ducts, corner white LED holes</td>
+            <td><strong>01 Aerodynamic Front Body + 2 Lift Ducts + Front Thruster Nozzle</strong><br />Swept arrow nose, centered 43mm front retro-thruster shroud + built-in motor mount, 2 built-in 66.2mm lift ducts with inboard wire pass-throughs, corner white LED holes</td>
             <td>x1</td>
             <td>Bambu PLA Aero (Gray)</td>
             <td>55.0 x 178.4 x 162.0 mm</td>
-            <td class="price">28.6 g</td>
-            <td><a class="dl-btn" href="./stl/01_front_wide_body_PLA_Aero.stl" download>Download STL</a></td>
+            <td class="price">27.5 g</td>
+            <td><a class="dl-btn" href="./stl/01_front_wide_body_PLA_Aero.stl?v=11" download>Download STL</a></td>
           </tr>
           <tr>
-            <td><strong>02 Aerodynamic Rear Body + 2 Lift Ducts + Rear Turbo Nozzle</strong><br />4 terraced fastback louvers, centered 43mm rear turbo-thruster shroud + built-in motor mount, 2 lift ducts, corner red LED holes + antenna hole</td>
+            <td><strong>02 Aerodynamic Rear Body + 2 Lift Ducts + Rear Turbo Nozzle</strong><br />4 terraced fastback louvers, centered 43mm rear turbo-thruster shroud + built-in motor mount, 2 lift ducts with inboard wire pass-throughs, corner red LED holes + antenna hole</td>
             <td>x1</td>
             <td>Bambu PLA Aero (Gray)</td>
             <td>55.0 x 178.4 x 158.0 mm</td>
-            <td class="price">28.8 g</td>
-            <td><a class="dl-btn" href="./stl/02_rear_wide_body_PLA_Aero.stl" download>Download STL</a></td>
+            <td class="price">27.7 g</td>
+            <td><a class="dl-btn" href="./stl/02_rear_wide_body_PLA_Aero.stl?v=11" download>Download STL</a></td>
           </tr>
           <tr>
-            <td><strong>03 Inner Chassis Spine</strong><br />Enclosed bottom 850mAh battery bay + 25.5mm M2 GEPRC AIO standoffs</td>
+            <td><strong>03 Inner Chassis Spine (Expanded 1100mAh Bay + Wire Tunnels)</strong><br />Fits bigger 1100mAh 3S pack (78x33x27.5mm bay), rear XT30 slot, side cable windows + 25.5mm M2 GEPRC AIO standoffs</td>
             <td>x1</td>
             <td>Regular PLA (Black)</td>
-            <td>124.0 x 34.0 x 28.5 mm</td>
-            <td class="price">14.1 g</td>
-            <td><a class="dl-btn" href="./stl/03_inner_chassis_spine_PLA.stl" download>Download STL</a></td>
+            <td>96.0 x 35.8 x 31.8 mm</td>
+            <td class="price">11.3 g</td>
+            <td><a class="dl-btn" href="./stl/03_inner_chassis_spine_PLA.stl?v=11" download>Download STL</a></td>
           </tr>
           <tr>
-            <td><strong>04 Razor-Thin Motor Mount Spider</strong><br />Press-fits into bottom of each 66.8mm duct; 2.6mm struts + exact 9x9mm M2 motor holes</td>
+            <td><strong>04 Razor-Thin Motor Mount Spider</strong><br />Press-fits into bottom of each 66.2mm duct; 2.4mm rigid struts + exact 9x9mm M2 motor holes</td>
             <td>x4</td>
             <td>Regular PLA (Black)</td>
-            <td>66.0 x 66.0 x 2.8 mm</td>
-            <td class="price">2.6 g ea (10.4 g)</td>
-            <td><a class="dl-btn" href="./stl/04_motor_mount_spider_PLA_x4.stl" download>Download STL</a></td>
+            <td>66.0 x 66.0 x 2.4 mm</td>
+            <td class="price">2.2 g ea (8.8 g)</td>
+            <td><a class="dl-btn" href="./stl/04_motor_mount_spider_PLA_x4.stl?v=11" download>Download STL</a></td>
           </tr>
           <tr>
             <td><strong>05 Sculpted Flanged Corner Ball Bracket</strong><br />Curved-back flange + collar gripping the 40mm ball underslung below the duct rim</td>
@@ -465,15 +771,15 @@
             <td>Regular PLA (Black)</td>
             <td>10.5 x 22.1 x 15.9 mm</td>
             <td class="price">1.6 g ea (6.4 g)</td>
-            <td><a class="dl-btn" href="./stl/05_outboard_ball_clip_PLA_x4.stl" download>Download STL</a></td>
+            <td><a class="dl-btn" href="./stl/05_outboard_ball_clip_PLA_x4.stl?v=11" download>Download STL</a></td>
           </tr>
           <tr>
-            <td><strong>06 Solid Armored Bottom Skid-Plate Battery Cover</strong><br />Seals the underside 100% solid against rough landings (flush M2 mounting, zero open slots)</td>
+            <td><strong>06 Expanded Solid Armored Bottom Skid-Plate Battery Cover</strong><br />1.2mm (6 solid layers) armor sealing the expanded 1100mAh underside bay against rough landings</td>
             <td>x1</td>
             <td>Regular PLA (Black)</td>
-            <td>78.0 x 35.6 x 1.5 mm</td>
-            <td class="price">5.1 g</td>
-            <td><a class="dl-btn" href="./stl/06_battery_door_PLA.stl" download>Download STL</a></td>
+            <td>82.0 x 37.0 x 1.2 mm</td>
+            <td class="price">4.5 g</td>
+            <td><a class="dl-btn" href="./stl/06_battery_door_PLA.stl?v=11" download>Download STL</a></td>
           </tr>
         </tbody>
       </table>
@@ -542,11 +848,11 @@
             <td><a class="buy-btn" href="https://rotorvillage.ca/ultralight-whoop-prop-40mmx3-grey-15mm-grey/" target="_blank" rel="noopener">Rotor Village</a></td>
           </tr>
           <tr>
-            <td><strong>GNB 650mAh 3S HV 160C XT30 Battery</strong></td>
+            <td><strong>GNB Long Range 1100mAh 3S 60C HV XT30 Battery (v7 Upgrade!)</strong></td>
             <td>1 (or 2)</td>
-            <td>Exact 64 x 30 x 18 mm (61 g) - keeps the full 6-propeller armored car cleanly under Canada's 250 g limit! (Bay also fits an 850mAh pack.)</td>
-            <td class="price">$17.99</td>
-            <td><a class="buy-btn" href="https://rotorvillage.ca/gnb-650mah-3s-hv-160c-xt30/" target="_blank" rel="noopener">Rotor Village</a></td>
+            <td>Bigger 65 x 27 x 25 mm pack (73 g) - <strong>+69% more flight capacity</strong> than 650mAh while keeping the whole car under Canada's 250 g limit! (Bay also fits 850mAh &amp; 650mAh packs.)</td>
+            <td class="price">$18.99</td>
+            <td><a class="buy-btn" href="https://rotorvillage.ca/gnb-long-range-1100mah-3s-60c-lipo-xt30-hv-4-35/" target="_blank" rel="noopener">Rotor Village</a></td>
           </tr>
           <tr>
             <td><strong>RadioMaster Pocket ELRS Transmitter (Charcoal)</strong></td>
@@ -595,7 +901,7 @@
     </div>
 
     <div class="callout">
-      <strong>Exact Cart Totals (6-Propeller Edition):</strong> Rotor Village cart = <strong>$486.53 CAD</strong> (includes the reusable $118 remote + $54 wall charger + both front &amp; rear turbo thruster motors/ESCs/props; extra 6-prop hovercars Coby builds later are <strong>~$315 CAD</strong> in onboard parts, or ~$216 CAD for a 4-prop version!).
+      <strong>Exact Cart Totals (v7 Bigger-Battery 6-Propeller Edition):</strong> Rotor Village cart = <strong>$487.53 CAD</strong> (includes the reusable $118 remote + $54 wall charger + upgraded 1100mAh 3S battery + both front &amp; rear turbo thruster motors/ESCs/props; extra 6-prop hovercars Coby builds later are <strong>~$316 CAD</strong> in onboard parts, or ~$217 CAD for a 4-prop version!).
     </div>
 
     <h2>Concept Reference Photos (Approved Design Target)</h2>
@@ -721,6 +1027,7 @@
       clips: new THREE.Group(),
       front: new THREE.Group(),
       rear: new THREE.Group(),
+      wiring: new THREE.Group(),
     };
     Object.values(parts).forEach((g) => cadRoot.add(g));
 
@@ -738,27 +1045,182 @@
       });
     }
 
-    loadPart('./stl/viewer/core.stl?v=10', plaMat, parts.core);
-    loadPart('./stl/viewer/door.stl?v=10', plaMat, parts.door);
-    loadPart('./stl/viewer/spiders_all.stl?v=10', plaMat, parts.spiders);
-    loadPart('./stl/viewer/clips_all.stl?v=10', plaMat, parts.clips);
-    loadPart('./stl/viewer/front_shell.stl?v=10', aeroMat, parts.front, true);
-    loadPart('./stl/viewer/rear_shell.stl?v=10', aeroMat, parts.rear, true);
+    loadPart('./stl/viewer/core.stl?v=11', plaMat, parts.core);
+    loadPart('./stl/viewer/door.stl?v=11', plaMat, parts.door);
+    loadPart('./stl/viewer/spiders_all.stl?v=11', plaMat, parts.spiders);
+    loadPart('./stl/viewer/clips_all.stl?v=11', plaMat, parts.clips);
+    loadPart('./stl/viewer/front_shell.stl?v=11', aeroMat, parts.front, true);
+    loadPart('./stl/viewer/rear_shell.stl?v=11', aeroMat, parts.rear, true);
 
-    // Exact-scale internal hardware visible in X-Ray & Explode modes:
+    // Exact-scale internal hardware visible in X-Ray, Wiring & Explode modes:
+    // 1. BIGGER GNB Long Range 1100mAh 3S HV Battery (65 x 27 x 25 mm!)
+    const battGroup = new THREE.Group();
     const battMesh = new THREE.Mesh(
-      new THREE.BoxGeometry(64, 30, 18),
-      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.35 })
+      new THREE.BoxGeometry(65, 27, 25),
+      new THREE.MeshStandardMaterial({ color: 0xf59e0b, roughness: 0.32, metalness: 0.08 })
     );
-    battMesh.position.set(0, 0, 12.0);
-    parts.core.add(battMesh);
+    battMesh.position.set(2.5, 0, 14.3);
+    battGroup.add(battMesh);
 
+    // Subtle dark wrap label stripe around the 1100mAh pack
+    const battBand = new THREE.Mesh(
+      new THREE.BoxGeometry(28, 27.6, 25.4),
+      new THREE.MeshStandardMaterial({ color: 0x1e293b, roughness: 0.45 })
+    );
+    battBand.position.set(4.5, 0, 14.3);
+    battGroup.add(battBand);
+
+    // Yellow XT30 Male+Female Plug Pair right behind the battery inside the expanded 78mm bay!
+    const xt30Mat = new THREE.MeshStandardMaterial({ color: 0xfacc15, roughness: 0.3 });
+    const xt30Plug = new THREE.Mesh(new THREE.BoxGeometry(11.5, 10.2, 5.6), xt30Mat);
+    xt30Plug.position.set(-34.5, 0, 21.0);
+    battGroup.add(xt30Plug);
+
+    // White 4-pin JST-XH Balance Plug tucked neatly along the battery side (unplugged during flight!)
+    const balPlug = new THREE.Mesh(
+      new THREE.BoxGeometry(10.5, 5.2, 5.0),
+      new THREE.MeshStandardMaterial({ color: 0xf8fafc, roughness: 0.4 })
+    );
+    balPlug.position.set(-22.0, -14.2, 22.5);
+    battGroup.add(balPlug);
+    parts.core.add(battGroup);
+
+    // 2. GEPRC TAKER F405 20A ELRS AIO Flight Controller (31.5 x 31.5 x 2.5 mm on Z=33.2mm standoffs!)
     const fcMesh = new THREE.Mesh(
       new THREE.BoxGeometry(31.5, 31.5, 2.5),
-      new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.4 })
+      new THREE.MeshStandardMaterial({ color: 0x16a34a, roughness: 0.38 })
     );
-    fcMesh.position.set(0, 0, 30.5);
+    fcMesh.position.set(0, 0, 33.2);
     parts.core.add(fcMesh);
+
+    // Gold/copper motor solder pads at the 4 corners + BAT+/BAT- pads + 35V 220uF Low-ESR Capacitor!
+    const padMat = new THREE.MeshStandardMaterial({ color: 0xfbbf24, roughness: 0.25, metalness: 0.85 });
+    for (const sx of [-1, 1]) {
+      for (const sy of [-1, 1]) {
+        for (let k = -1; k <= 1; k++) {
+          const pad = new THREE.Mesh(new THREE.BoxGeometry(2.2, 1.5, 0.6), padMat);
+          pad.position.set(sx * 12.8, sy * (11.2 + k * 2.0), 34.6);
+          parts.core.add(pad);
+        }
+      }
+    }
+    const capGeo = new THREE.CylinderGeometry(3.2, 3.2, 10.0, 18);
+    capGeo.rotateZ(Math.PI / 2);
+    const capMesh = new THREE.Mesh(
+      capGeo,
+      new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.35, metalness: 0.4 })
+    );
+    capMesh.position.set(-19.5, 7.5, 33.6);
+    parts.core.add(capMesh);
+
+    // 2B. 2x Exact-Scale OddityRC Vortex AM32 20A Nano Single ESCs (36.2 x 24.3 x 3.2 mm in front & rear corridors!)
+    const escMat = new THREE.MeshStandardMaterial({ color: 0x4338ca, roughness: 0.4, metalness: 0.15 });
+    const chipMat = new THREE.MeshStandardMaterial({ color: 0x111827, roughness: 0.3, metalness: 0.5 });
+    [84.0, -84.0].forEach((ex) => {
+      const escBoard = new THREE.Mesh(new THREE.BoxGeometry(36.2, 24.3, 3.0), escMat);
+      escBoard.position.set(ex, 0, 12.5);
+      parts.wiring.add(escBoard);
+      const chip = new THREE.Mesh(new THREE.BoxGeometry(11.0, 11.0, 1.4), chipMat);
+      chip.position.set(ex, 0, 14.4);
+      parts.wiring.add(chip);
+    });
+
+    // Helper to build smooth 3D color-coded wires along real internal routing curves!
+    function addWire(pts, radius, colorHex) {
+      const vecs = pts.map(([x, y, z]) => new THREE.Vector3(x, y, z));
+      const curve = new THREE.CatmullRomCurve3(vecs);
+      const geo = new THREE.TubeGeometry(curve, Math.max(18, pts.length * 8), radius, 8, false);
+      const mat = new THREE.MeshStandardMaterial({
+        color: colorHex,
+        roughness: 0.35,
+        metalness: 0.08,
+        emissive: colorHex,
+        emissiveIntensity: 0.18,
+      });
+      parts.wiring.add(new THREE.Mesh(geo, mat));
+    }
+
+    // WIRE 1: Main Battery Power (Thick Red + & Black - 16AWG: Battery -> XT30 -> Rear Spine Slot -> AIO BAT+/BAT-)
+    addWire([[-29.5, 3.0, 19.0], [-34.5, 2.5, 21.0], [-36.0, 3.2, 24.5], [-24.0, 3.2, 29.8], [-14.0, 3.2, 33.8]], 1.25, 0xef4444);
+    addWire([[-29.5, -3.0, 19.0], [-34.5, -2.5, 21.0], [-36.0, -3.2, 24.5], [-24.0, -3.2, 29.8], [-14.0, -3.2, 33.8]], 1.25, 0x1e293b);
+
+    // WIRE 2: 4x Lift Motor 3-Phase Wire Harnesses (through inboard duct wire notches -> AIO M1..M4 corner pads!)
+    const liftWireSpecs = [
+      { sx: -1, sy: 1 },  // M1 Back-Right
+      { sx: 1, sy: 1 },   // M2 Front-Right
+      { sx: -1, sy: -1 }, // M3 Back-Left
+      { sx: 1, sy: -1 },  // M4 Front-Left
+    ];
+    const phaseColors = [0x38bdf8, 0xfacc15, 0xe2e8f0];
+    liftWireSpecs.forEach(({ sx, sy }) => {
+      const mx = sx * 95.0;
+      const my = sy * 51.4;
+      phaseColors.forEach((col, pIdx) => {
+        const off = (pIdx - 1) * 1.45;
+        addWire([
+          [mx - sx * 6.0, my - sy * 5.0 + off * 0.5, 9.2],
+          [mx - sx * 18.0, my - sy * 29.0 + off * 0.6, 9.8],
+          [mx - sx * 30.0, my - sy * 34.0 + off * 0.8, 13.5],
+          [sx * 44.0, sy * (23.0 + off * 0.9), 23.0],
+          [sx * 24.0, sy * (16.5 + off * 0.9), 31.2],
+          [sx * 13.0, sy * (11.2 + (pIdx - 1) * 2.0), 34.4],
+        ], 0.58, col);
+      });
+    });
+
+    // WIRE 3: Front & Rear Thruster Nano ESC Power Taps (Red+/Black- from AIO BAT pads -> Front & Rear Nano ESCs)
+    // Front ESC power tap
+    addWire([[-13.0, 3.8, 33.6], [10.0, 14.5, 31.0], [42.0, 10.0, 21.0], [66.5, 5.5, 13.8]], 0.9, 0xef4444);
+    addWire([[-13.0, -3.8, 33.6], [10.0, -14.5, 31.0], [42.0, -10.0, 21.0], [66.5, -5.5, 13.8]], 0.9, 0x1e293b);
+    // Rear ESC power tap
+    addWire([[-13.5, 4.0, 33.6], [-32.0, 10.5, 29.0], [-52.0, 8.5, 19.0], [-66.5, 5.5, 13.8]], 0.9, 0xef4444);
+    addWire([[-13.5, -4.0, 33.6], [-32.0, -10.5, 29.0], [-52.0, -8.5, 19.0], [-66.5, -5.5, 13.8]], 0.9, 0x1e293b);
+
+    // WIRE 4: Thruster Signal Wires (Orange S5 Front from AIO T3 -> Front ESC; Purple S6 Rear from AIO R3 -> Rear ESC)
+    addWire([[13.5, 2.0, 34.2], [35.0, 3.5, 29.0], [54.0, 1.5, 19.5], [66.5, 0.5, 14.0]], 0.65, 0xfb923c);
+    addWire([[-13.5, 0.5, 34.2], [-34.0, 1.5, 29.0], [-54.0, 0.5, 19.5], [-66.5, 0.5, 14.0]], 0.65, 0xc084fc);
+
+    // WIRE 5: Front & Rear Nano ESC -> Horizontal 1303.5 Jet-Thruster Motors (3-wire bundles!)
+    phaseColors.forEach((col, pIdx) => {
+      const off = (pIdx - 1) * 1.9;
+      // Front ESC -> Front Retro-Thruster
+      addWire([
+        [101.8, off, 13.8],
+        [120.0, off * 0.9, 17.0],
+        [134.0, off * 0.6, 22.8],
+        [143.5, off * 0.4, 24.5],
+      ], 0.56, col);
+      // Rear ESC -> Rear Turbo-Thruster
+      addWire([
+        [-101.8, off, 13.8],
+        [-120.0, off * 0.9, 17.0],
+        [-133.5, off * 0.6, 22.8],
+        [-142.0, off * 0.4, 24.5],
+      ], 0.56, col);
+    });
+
+    // WIRE 6: 4x 5V LED Headlights & Taillights (Thin Yellow-Gold 5V harness from AIO 5V/GND -> bumper corners!)
+    for (const sy of [-1, 1]) {
+      // Front white headlights
+      addWire([
+        [13.0, sy * 6.5, 33.8],
+        [45.0, sy * 20.0, 26.0],
+        [112.0, sy * 15.5, 19.0],
+        [138.0, sy * 32.0, 16.5],
+        [148.0, sy * 37.0, 16.5],
+      ], 0.45, 0xfde047);
+      // Rear red taillights
+      addWire([
+        [-13.0, sy * 6.5, 33.8],
+        [-45.0, sy * 20.0, 26.0],
+        [-112.0, sy * 15.5, 19.0],
+        [-138.0, sy * 33.0, 16.5],
+        [-147.0, sy * 38.0, 16.5],
+      ], 0.45, 0xfde047);
+    }
+
+    // WIRE 7: ELRS 2.4GHz Antenna Coax (AIO U.FL -> Rear Vertical Antenna)
+    addWire([[-12.0, 0, 34.6], [-48.0, 0, 39.0], [-86.0, 0, 34.5], [-114.0, 0, 31.8]], 0.55, 0xcbd5e1);
 
     // 3. Realistic two-tone 2.4GHz rear antenna cleanly ahead of rear jet nozzle fairing
     const antBase = new THREE.CylinderGeometry(2.2, 2.6, 3.0, 14);
@@ -906,24 +1368,53 @@
     }
 
     let xrayOn = false;
+    let wiresOn = true;
     let exploded = false;
     let spinOn = true;
     let explodeT = 0;
 
+    const btnWiringView = document.getElementById('btn-wiring-view');
     const btnXray = document.getElementById('btn-xray');
+    const btnWires = document.getElementById('btn-wires');
     const btnExplode = document.getElementById('btn-explode');
     const btnSpin = document.getElementById('btn-spin');
     const btnReset = document.getElementById('btn-reset');
 
-    btnXray.addEventListener('click', () => {
-      xrayOn = !xrayOn;
+    function setXray(on, opacityVal = 0.28) {
+      xrayOn = on;
       aeroMat.transparent = xrayOn;
-      aeroMat.opacity = xrayOn ? 0.35 : 1.0;
+      aeroMat.opacity = xrayOn ? opacityVal : 1.0;
       aeroMat.depthWrite = !xrayOn;
       aeroMat.needsUpdate = true;
-      edgeMat.opacity = xrayOn ? 0.14 : 0.32;
+      edgeMat.opacity = xrayOn ? 0.14 : 0.34;
       btnXray.textContent = xrayOn ? 'X-Ray Shell: ON' : 'X-Ray Shell: OFF';
       btnXray.classList.toggle('active', xrayOn);
+    }
+
+    function setWires(on) {
+      wiresOn = on;
+      parts.wiring.visible = wiresOn;
+      btnWires.textContent = wiresOn ? '3D Wires: ON' : '3D Wires: OFF';
+      btnWires.classList.toggle('active', wiresOn);
+    }
+
+    btnWiringView.addEventListener('click', () => {
+      setXray(true, 0.22);
+      setWires(true);
+      exploded = false;
+      btnExplode.textContent = 'Explode Parts';
+      btnExplode.classList.remove('active');
+      camera.position.set(165, 295, -245);
+      controls.target.set(0, 16, 0);
+      controls.update();
+    });
+
+    btnXray.addEventListener('click', () => {
+      setXray(!xrayOn, 0.28);
+    });
+
+    btnWires.addEventListener('click', () => {
+      setWires(!wiresOn);
     });
 
     btnExplode.addEventListener('click', () => {
@@ -939,10 +1430,20 @@
     });
 
     btnReset.addEventListener('click', () => {
+      setXray(false);
       camera.position.set(335, 185, -305);
       controls.target.set(0, 14, 0);
       controls.update();
     });
+
+    // Support ?view=wiring deep link so Cliff/Coby can jump straight into Wiring X-Ray mode!
+    if (new URLSearchParams(window.location.search).get('view') === 'wiring') {
+      setXray(true, 0.22);
+      setWires(true);
+      camera.position.set(165, 295, -245);
+      controls.target.set(0, 16, 0);
+      controls.update();
+    }
 
     window.addEventListener('resize', () => {
       camera.aspect = container.clientWidth / container.clientHeight;
