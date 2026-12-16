@@ -510,8 +510,8 @@
                 fill="#182131" stroke="#3b4963" stroke-width="2.5" />
 
           <!-- Center Spine Outline (Expanded 1100mAh Bay) -->
-          <rect x="372" y="198" width="256" height="144" rx="12" fill="#131a26" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" />
-          <text x="500" y="213" text-anchor="middle" fill="#94a3b8" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">INNER SPINE BAY (BIGGER 1100mAh BATTERY BELOW + AIO FLIGHT BOARD ON TOP)</text>
+          <rect x="372" y="198" width="256" height="148" rx="12" fill="#131a26" stroke="#475569" stroke-width="2" stroke-dasharray="5 4" />
+          <text x="500" y="140" text-anchor="middle" fill="#94a3b8" font-size="11" font-weight="700" font-family="system-ui, sans-serif">CENTER SPINE BAY: 1100mAh BATTERY BELOW + AIO BOARD ON TOP</text>
 
           <!-- 4 LIFT DUCTS & MOTORS -->
           <!-- M3 Back-Left (top-left) -->
@@ -565,14 +565,14 @@
           <text x="741" y="292" text-anchor="middle" fill="#a5b4fc" font-size="9" font-family="system-ui, sans-serif">BAT+/- | S5 | 3-ph</text>
 
           <!-- BIGGER BATTERY (under AIO, shown offset slightly left/bottom in schematic for clarity) -->
-          <rect x="386" y="276" width="118" height="54" rx="7" fill="#d97706" stroke="#fde047" stroke-width="2" />
-          <text x="445" y="298" text-anchor="middle" fill="#111827" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">GNB 1100mAh 3S</text>
-          <text x="445" y="313" text-anchor="middle" fill="#111827" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">65x27x25mm (73g)</text>
-          <text x="445" y="325" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Under AIO inside armored bay</text>
+          <rect x="380" y="276" width="128" height="58" rx="7" fill="#d97706" stroke="#fde047" stroke-width="2" />
+          <text x="444" y="297" text-anchor="middle" fill="#111827" font-size="11.5" font-weight="800" font-family="system-ui, sans-serif">GNB 1100mAh 3S</text>
+          <text x="444" y="312" text-anchor="middle" fill="#111827" font-size="9.5" font-weight="700" font-family="system-ui, sans-serif">65x27x25mm (73g)</text>
+          <text x="444" y="326" text-anchor="middle" fill="#fef3c7" font-size="8.5" font-weight="600" font-family="system-ui, sans-serif">Inside bottom armored bay</text>
 
           <!-- XT30 PLUG -->
-          <rect x="332" y="286" width="38" height="24" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
-          <text x="351" y="302" text-anchor="middle" fill="#111827" font-size="10" font-weight="900" font-family="system-ui, sans-serif">XT30</text>
+          <rect x="328" y="288" width="38" height="24" rx="5" fill="#facc15" stroke="#ca8a04" stroke-width="2" />
+          <text x="347" y="304" text-anchor="middle" fill="#111827" font-size="10" font-weight="900" font-family="system-ui, sans-serif">XT30</text>
 
           <!-- GEPRC TAKER F405 20A AIO FLIGHT BOARD -->
           <rect x="518" y="220" width="98" height="100" rx="8" fill="#15803d" stroke="#4ade80" stroke-width="2.5" />
@@ -601,10 +601,10 @@
 
           <!-- ========== WIRES ========== -->
           <!-- 1. BATTERY -> XT30 -> AIO BAT+/BAT- (Thick Red & Black) -->
-          <path d="M 386 293 L 370 293" stroke="#ef4444" stroke-width="4.5" fill="none" />
-          <path d="M 386 302 L 370 302" stroke="#111827" stroke-width="4.5" fill="none" />
-          <path d="M 332 293 C 316 293, 316 254, 385 254 L 518 265" stroke="#ef4444" stroke-width="4" fill="none" />
-          <path d="M 332 302 C 322 302, 322 262, 385 262 L 518 273" stroke="#334155" stroke-width="3.5" fill="none" />
+          <path d="M 380 295 L 366 295" stroke="#ef4444" stroke-width="4.5" fill="none" />
+          <path d="M 380 304 L 366 304" stroke="#111827" stroke-width="4.5" fill="none" />
+          <path d="M 328 295 C 314 295, 314 254, 385 254 L 518 265" stroke="#ef4444" stroke-width="4" fill="none" />
+          <path d="M 328 304 C 320 304, 320 262, 385 262 L 518 273" stroke="#334155" stroke-width="3.5" fill="none" />
 
           <!-- 2. AIO BAT+/BAT- -> REAR & FRONT NANO ESC POWER TAPS -->
           <path d="M 518 267 L 310 256" stroke="#ef4444" stroke-width="3" fill="none" marker-end="url(#arr-red)" />
@@ -642,10 +642,10 @@
             <!-- M2 Front-Right -> AIO bottom-right -->
             <path d="M 736 388 C 680 360, 645 352, 608 320" />
           </g>
-          <text x="385" y="176" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M3 (3 wires)</text>
-          <text x="670" y="176" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M4 (3 wires)</text>
-          <text x="385" y="370" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M1 (3 wires)</text>
-          <text x="670" y="370" text-anchor="middle" fill="#7dd3fc" font-size="10" font-weight="700" font-family="system-ui, sans-serif">M2 (3 wires)</text>
+          <text x="385" y="172" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">M3 (3 wires)</text>
+          <text x="676" y="172" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">M4 (3 wires)</text>
+          <text x="385" y="382" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">M1 (3 wires)</text>
+          <text x="676" y="382" text-anchor="middle" fill="#7dd3fc" font-size="10.5" font-weight="700" font-family="system-ui, sans-serif">M2 (3 wires)</text>
 
           <!-- 6. 5V LED POWER WIRES (Yellow dashed) -->
           <g stroke="#fde047" stroke-width="1.8" stroke-dasharray="4 4" fill="none" opacity="0.88">
