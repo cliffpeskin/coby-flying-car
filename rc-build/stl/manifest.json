@@ -4,12 +4,12 @@
       "file": "01_front_wide_body_PLA_Aero.stl",
       "label": "Unified Wide Front Body + 2 Integrated Ducts (Bambu PLA Aero, x1)",
       "size_mm": [
-        56.0,
+        55.0,
         178.4,
         154.0
       ],
-      "volume_cm3": 48.6,
-      "est_weight_g": 31.6,
+      "volume_cm3": 41.42,
+      "est_weight_g": 26.9,
       "fits_a1_mini": true,
       "watertight": true
     },
@@ -17,12 +17,12 @@
       "file": "02_rear_wide_body_PLA_Aero.stl",
       "label": "Unified Wide Rear Body + 2 Integrated Ducts (Bambu PLA Aero, x1)",
       "size_mm": [
-        56.0,
+        55.0,
         178.4,
         150.0
       ],
-      "volume_cm3": 44.55,
-      "est_weight_g": 29.0,
+      "volume_cm3": 41.33,
+      "est_weight_g": 26.9,
       "fits_a1_mini": true,
       "watertight": true
     },
@@ -43,25 +43,25 @@
       "file": "04_motor_mount_spider_PLA_x4.stl",
       "label": "Razor-Thin 2.6mm Motor Mount Spider (Regular PLA, print x4)",
       "size_mm": [
-        66.6,
-        66.6,
+        66.0,
+        66.0,
         2.8
       ],
-      "volume_cm3": 2.1,
+      "volume_cm3": 2.08,
       "est_weight_g": 2.6,
       "fits_a1_mini": true,
       "watertight": true
     },
     {
       "file": "05_outboard_ball_clip_PLA_x4.stl",
-      "label": "Compact Corner Landing-Ball Bracket (Regular PLA, print x4)",
+      "label": "Sculpted Flanged Corner Ball Bracket (Regular PLA, print x4)",
       "size_mm": [
-        9.0,
-        21.7,
-        22.5
+        10.5,
+        22.1,
+        15.9
       ],
-      "volume_cm3": 0.77,
-      "est_weight_g": 1.0,
+      "volume_cm3": 1.26,
+      "est_weight_g": 1.6,
       "fits_a1_mini": true,
       "watertight": true
     },
@@ -79,8 +79,8 @@
       "watertight": true
     }
   ],
-  "printed_weight_g": 92.1,
+  "printed_weight_g": 87.7,
   "electronics_weight_g": 145.1,
-  "total_auw_g": 237.2,
+  "total_auw_g": 232.8,
   "under_250g_canada_limit": true
 }
